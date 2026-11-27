@@ -19,7 +19,7 @@ export function dxPosts(): DxPost[] {
   const fix = (u: string | null) => (u && u.includes('/https%3A') ? decodeURIComponent(u.slice(u.indexOf('/https%3A') + 1)) : u);
   return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => {
       const o = over[x.slug];
-      return { ...x, image: o?.image ?? fix(x.image), credit: o?.credit, creditUrl: o?.source, region: ABROAD.test(x.title) ? '海外' : x.region };
+      return { ...x, image: o?.image ?? fix(x.image), credit: o?.credit ?? x.credit, creditUrl: o?.source ?? x.creditUrl, region: ABROAD.test(x.title) ? '海外' : x.region };
     });
 }
 

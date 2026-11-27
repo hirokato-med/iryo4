@@ -3,6 +3,7 @@
  * - 全号の一覧は sitemap.xml、本文は /api/v1/posts/{slug} から。
  * - 無料公開（audience=everyone）の号は記事として全文。有料の号（only_paid）は見出し・日付・冒頭だけ（paid: true）。
  *   メルマガは配信からしばらくすると有料に切り替わるので、無料で持っている号は毎回たしかめ、有料になったら冒頭だけにする。
+ * - メルマガに画像がない号は、出典ページの公式画像（og:image）を使い、「画像：提供元」を付ける。
  * - data/dx.json に貯めていく。
  * - 本文から、あいさつ・購読の案内・Q&A・編集後記・連絡先を除き、
  *   「ニュースの中身」「加藤浩晃の視点」「今日のまとめ」に分けて持つ。
@@ -35,6 +36,36 @@ function origImage(u) {
   if (!u) return null;
   const i = u.indexOf('/https%3A');
   return i >= 0 ? decodeURIComponent(u.slice(i + 1)) : u;
+}
+
+/**
+ * 出典ページ（会社・役所の発表ページ）が共有用に用意している公式の画像（og:image）を取る。
+ * メルマガに画像がない号の画像に使い、記事には「画像：提供元」と書く。
+ */
+async function sourceImage(src) {
+  if (!src?.url) return null;
+  try {
+    const r = await fetch(src.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; iryo4-sync)' }, redirect: 'follow' });
+    if (!r.ok) return null;
+    const html = (await r.text()).slice(0, 300000);
+    const m =
+      html.match(/<meta[^>]+(?:property|name)=["']og:image(?::secure_url)?["'][^>]*content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']og:image["']/i) ||
+      html.match(/<meta[^>]+(?:property|name)=["']twitter:image["'][^>]*content=["']([^"']+)["']/i);
+    if (!m) return null;
+    const image = new URL(m[1].replace(/&amp;/g, '&'), r.url).href;
+    // サイト共通のロゴ画像などは「いい画像」ではないので使わない
+    const file = new URL(image).pathname.split('/').pop() || '';
+    if (/logo|^og[_-]?img|^ogp\.(png|jpe?g)$|^default|favicon|icon|share[_-]?image|placeholder/i.test(file)) return null;
+    // 画像として開けるか確かめる
+    const h = await fetch(image, { method: 'GET', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; iryo4-sync)' } });
+    if (!h.ok || !/^image\//.test(h.headers.get('content-type') || '')) return null;
+    // 提供元：「◆タイトル（WebMD Ignite、2026年11月24日）」の括弧の中の名前。無ければドメイン名
+    const who = (src.title.match(/（([^、（）]+)、[^（）]*）\s*$/) || [])[1] || new URL(src.url).hostname.replace(/^www\./, '');
+    return { image, credit: `画像：${who}`, from: src.url };
+  } catch {
+    return null;
+  }
 }
 
 function parse(post) {
@@ -113,6 +144,11 @@ async function main() {
     } catch {}
     await sleep(1200);
   }
+  // 無料の号で画像がないものは、出典ページの公式画像を入れる（取り込み済みの号にも）
+  for (const p of have.filter((x) => !x.paid && !x.image && x.sources?.length)) {
+    const si = await sourceImage(p.sources[0]);
+    if (si) Object.assign(p, { image: si.image, credit: si.credit, creditUrl: si.from });
+  }
   const known = new Set(have.map((p) => p.slug));
   const sm = await (await fetch(`${BASE}/sitemap.xml`, { headers: UA })).text();
   const slugs = [...sm.matchAll(/<loc>https:\/\/hiroakikato\.substack\.com\/p\/([^<]+)<\/loc>/g)].map((m) => m[1]).filter((s) => !known.has(s));
@@ -138,6 +174,10 @@ async function main() {
       const p = parse(post);
       if (!p.body.length && !p.view.length) { skipped++; continue; }
       p.paid = false;
+      if (!p.image) {
+        const si = await sourceImage(p.sources[0]);
+        if (si) Object.assign(p, { image: si.image, credit: si.credit, creditUrl: si.from });
+      }
       have.push(p); added++;
     } catch (e) { console.warn('skip', slug, e.message); }
     await sleep(1200);
