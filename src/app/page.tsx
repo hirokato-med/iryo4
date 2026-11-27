@@ -5,6 +5,7 @@ import { clip, data, formatDate, insightsOrdered, latestNews, newsByKeys, shortT
 import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_MOF } from '@/lib/site';
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { INSIGHT_GROUPS } from '@/lib/insights';
+import { TALKS } from '@/lib/talks';
 import { allArticles, books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
 import { DxThumb } from '@/components/DxThumb';
@@ -484,7 +485,19 @@ export default function Home() {
           <div className="wrap">
             <Chapter no="04" verb="学ぶ" title="実践・対談" lead="実現する方法を学ぶ。導入や事業開発の過程、課題、成果、失敗からの学びまで。" more={{ href: LINKS.monthly, label: '#月刊ヘルステック 一覧' }} />
             <div className="learn-grid">
-              {data.db.monthly.slice(0, 3).map((m) => (
+              {TALKS.slice(0, 1).map((t) => (
+                <a key={t.videoId} className="video talk" href={`https://www.youtube.com/watch?v=${t.videoId}`}>
+                  <span className="vthumb">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://i.ytimg.com/vi/${t.videoId}/mqdefault.jpg`} alt="" loading="lazy" />
+                    <span className="play" aria-hidden />
+                  </span>
+                  <span className="vk">対談・{t.series}</span>
+                  <b>{t.title}</b>
+                  <span className="vby">{t.guest}</span>
+                </a>
+              ))}
+              {data.db.monthly.slice(0, 2).map((m) => (
                 <a key={m.videoId} className="video" href={m.url}>
                   <span className="vthumb">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

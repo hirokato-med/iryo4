@@ -1014,3 +1014,8 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .lwrap { display: flex; flex-direction: column; gap: 5px; }
 .lsub { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; background: linear-gradient(90deg, #1f9ad9, #00a89c 45%, #2fa85a 75%, #f29100); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 700px) { .lsub { font-size: 9.5px; letter-spacing: 0.03em; } .lwrap { gap: 4px; } }
+
+/* 実践・対談：対談の動画は色の枠で目立たせる */
+.video.talk { position: relative; }
+.video.talk .vthumb { outline: 3px solid transparent; background: linear-gradient(90deg, #35b4f4, #00d6c9, #5ccc78, #f7ee00, #ffbe00, #ff1a1a) border-box; padding: 3px; }
+.video.talk .vk { color: #fff; background: linear-gradient(90deg, #1f9ad9, #00a89c 55%, #2fa85a); border-radius: 999px; padding: 1px 10px; width: fit-content; }
