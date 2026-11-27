@@ -25,6 +25,7 @@ export const LINKS = {
 
 /** 主メニュー。企画書の「読者の目的に合わせる」構成（知る・理解する・調べる・学ぶ） */
 export const NAV = [
+  { href: '/dx/', label: '医療DXの最前線', step: '毎朝' },
   { href: '/news/', label: 'ニュース', step: '知る' },
   { href: '/insights/', label: '解説・特集', step: '理解する' },
   { href: '/db/', label: '企業・サービスを探す', step: '調べる' },

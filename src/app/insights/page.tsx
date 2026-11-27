@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: '解説・特集' };
 
 /** 解説記事をテーマで分ける（本ごとではなく、医療4.0の柱に沿って） */
 const GROUPS: { title: string; lead: string; slugs: string[] }[] = [
-  { title: '医療4.0と0次予防', lead: '3つの変化と、2040年に向けた設計医療', slugs: ['iryo40-towa', 'three-changes-toward-design', 'what-is-zero-prevention', 'future-of-healthcare-2030-2045', 'iryo-2040-tenbou', 'story-two-futures-2035-2040', 'iryo-to-soroban-summary', 'designing-medicine-2100'] },
+  { title: '医療4.0と0次予防', lead: '3つの変化と、2040年に向けた設計医療', slugs: ['iryo40-towa', 'three-changes-toward-design', 'what-is-zero-prevention', 'future-of-healthcare-2030-2045', 'iryo-2040-tenbou', 'iryo-to-soroban-summary', 'designing-medicine-2100'] },
   { title: '2040年、医療と産業はこう変わる', lead: '医療機関・製薬・医療機器・卸・産業界', slugs: ['healthcare-industries-2040', 'medical-institutions-2040', 'pharma-to-health-design-company', 'medical-device-mdaas', 'pharmaceutical-wholesaler-redefined', 'industry-health-as-strategy', 'doctors-three-layers-ai-era'] },
   { title: '健康国家戦略と制度', lead: '医療費・KPI・規制と民間の役割', slugs: ['health-nation-strategy-overview', 'kpi-shift-and-basic-law', 'iryo-2025-mondai', 'private-sector-led-reform'] },
   { title: '医療DXとデジタルヘルス', lead: 'オンライン診療、AI、PHR、新規事業', slugs: ['digital-health-iryo-dx', 'online-shinryo-seido', 'program-iryo-kiki-saishin', 'healthcare-shinki-jigyo-susumekata', 'healthcare-business-rule-monetize', 'iryo-innovation-ryoukiki'] },

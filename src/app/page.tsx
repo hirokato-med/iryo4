@@ -5,6 +5,7 @@ import { clip, data, featureNews, formatDate, insight, insightsOrdered, latestNe
 import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_KKR, SOURCE_MOF } from '@/lib/site';
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { books } from '@/lib/books';
+import { dxPoint, dxPosts } from '@/lib/dx';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -41,6 +42,7 @@ const CATS = ['dx', 'device', 'digital', 'drug', 'service', 'policy', 'global', 
 export default function Home() {
   const c = data.db.counts;
   const top4 = latestNews([], 4); // ヒーローの「いま起きていること」
+  const dx = dxPosts().slice(0, 5); // 毎朝のメルマガから「医療DXの最前線」（新しい順。有料になった号も見出しは出す）
   const lead = featureNews().find((a) => !top4.some((t) => t.id === a.id)) ?? featureNews()[0];
   const list = latestNews([lead.id, ...top4.map((a) => a.id)], 6); // 01 知る はヒーローと重ねない
   const usedInShifts = new Set<string>();
@@ -96,6 +98,61 @@ export default function Home() {
             </ol>
           </div>
         </section>
+
+        {/* 医療DXの最前線（毎朝のメルマガから） */}
+        {dx.length > 0 && (
+          <section className="front">
+            <div className="wrap">
+              <div className="front-h">
+                <div>
+                  <p className="kicker">FRONTLINE OF MEDICAL DX — 毎朝更新</p>
+                  <h2>医療DXの最前線</h2>
+                  <p>海外と国内の最新事例を、毎朝ひとつ、加藤浩晃が読み解く。</p>
+                </div>
+                <Link className="chap-more front-more" href="/dx/">
+                  すべての記事
+                </Link>
+              </div>
+              <div className="front-grid">
+                <Link className="front-lead" href={`/dx/${dx[0].slug}/`}>
+                  {dx[0].image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={dx[0].image} alt="" />
+                  )}
+                  <span className="fl-meta">
+                    <span className="fl-new">最新</span>
+                    <time>{dx[0].dateJst.replaceAll('-', '.')}</time>
+                    <span className={`rg rg-${dx[0].region === '海外' ? 'w' : 'j'}`}>{dx[0].region}</span>
+                  </span>
+                  <b>{dx[0].title}</b>
+                  <span className="fl-point">
+                    <KatoAvatar size={30} />
+                    <span>{dxPoint(dx[0])}</span>
+                  </span>
+                </Link>
+                <ul className="front-list">
+                  {dx.slice(1, 5).map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/dx/${p.slug}/`}>
+                        {p.image && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={p.image} alt="" loading="lazy" />
+                        )}
+                        <span>
+                          <span className="fl-meta">
+                            <time>{p.dateJst.replaceAll('-', '.')}</time>
+                            <span className={`rg rg-${p.region === '海外' ? 'w' : 'j'}`}>{p.region}</span>
+                          </span>
+                          <b>{p.title}</b>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* いま起きていること */}
         <section className="now">

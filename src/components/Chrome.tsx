@@ -68,7 +68,7 @@ export function Header({ current }: { current?: string } = {}) {
           <span>医療DXとヘルスケアビジネスの専門メディア　主宰 {SITE.editor}</span>
         </p>
         <nav className="gnav" aria-label="メインメニュー">
-          {NAV.slice(0, 5).map((n) => (
+          {NAV.filter((n) => n.label !== '実践・対談' && n.label !== '医療4.0とは').map((n) => (
             <A key={n.href} href={n.href} className={current === n.href ? 'on' : undefined}>
               {n.label}
             </A>
