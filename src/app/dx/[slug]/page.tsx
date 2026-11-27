@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { DxThumb } from '@/components/DxThumb';
 import { KatoAvatar } from '@/components/News';
 import { PageShell } from '@/components/PageShell';
 import { type DxBlock, dxPosts, dxShort } from '@/lib/dx';
@@ -54,10 +55,7 @@ export default async function DxArticle({ params }: { params: Promise<{ slug: st
         </p>
       </div>
       <article className="prose dx-art">
-        {p.image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="dx-cover" src={p.image} alt="" />
-        )}
+        <DxThumb p={p} className="dx-cover" eager />
         {p.intro.length > 0 && (
           <div className="dx-lede">
             {p.intro.map((t) => (

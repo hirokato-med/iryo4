@@ -6,6 +6,7 @@ import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
+import { DxThumb } from '@/components/DxThumb';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -114,10 +115,7 @@ export default function Home() {
               </div>
               <div className="front-grid">
                 <Link className="front-lead" href={`/dx/${dx[0].slug}/`}>
-                  {dx[0].image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={dx[0].image} alt="" />
-                  )}
+                  <DxThumb p={dx[0]} className="fl-img" eager />
                   <span className="fl-meta">
                     <span className="fl-new">最新</span>
                     <time>{dx[0].dateJst.replaceAll('-', '.')}</time>
@@ -133,10 +131,7 @@ export default function Home() {
                   {dx.slice(1, 5).map((p) => (
                     <li key={p.slug}>
                       <Link href={`/dx/${p.slug}/`}>
-                        {p.image && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.image} alt="" loading="lazy" />
-                        )}
+                        <DxThumb p={p} className="fs-img" />
                         <span>
                           <span className="fl-meta">
                             <time>{p.dateJst.replaceAll('-', '.')}</time>

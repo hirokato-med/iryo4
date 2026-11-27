@@ -903,3 +903,38 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .dx-paid { display: flex; flex-direction: column; gap: 4px; margin: 18px 0; padding: 18px 22px; border-radius: 18px; background: #fff8ea; border: 1.5px solid #f9d79a; color: var(--ink) !important; text-decoration: none !important; }
 .dx-paid b { font-size: 17px; font-weight: 900; }
 .dx-paid span { font-size: 13.5px; color: #8a6500; font-weight: 700; }
+
+/* 医療DXの最前線：画像がない号の代わりのタイル */
+.dx-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 12px; padding: 10% 9% 9%; color: #fff; }
+.dx-tile.w { background: linear-gradient(135deg, #35b4f4, #1f8fd0 55%, #00a89c); }
+.dx-tile.j { background: linear-gradient(135deg, #5ccc78, #2fa85a 55%, #00a89c); }
+.dx-tile::before { content: ''; position: absolute; right: -18%; top: -30%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.14); }
+.dx-tile::after { content: ''; position: absolute; left: -12%; bottom: -40%; width: 55%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
+.dt-top { position: relative; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; }
+.dt-top .mark { flex: none; background: #fff; border-radius: 50%; padding: 1px; }
+.dx-tile b { position: relative; font-size: 17px; font-weight: 900; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dt-rg { position: relative; align-self: flex-start; font-size: 10.5px; font-weight: 800; color: #1f8fd0; background: #fff; border-radius: 999px; padding: 0 9px; line-height: 1.8; }
+.dx-tile.j .dt-rg { color: #2fa85a; }
+/* 小さい枠（一覧・トップの右側）では文字を小さく */
+.dx-list .dx-tile, .front-list .dx-tile { padding: 8%; border-radius: 10px; }
+.dx-list .dx-tile b { font-size: 14px; }
+.front-list .dx-tile b, .front-list .dx-tile .dt-top span { font-size: 10px; }
+.front-list .dx-tile .dt-top span { display: none; }
+.front-list .dx-tile .dt-rg { display: none; }
+.dx-list .dx-tile, .dx-list img { width: 200px; }
+.front-list .dx-tile { width: 120px; }
+.fl-img { width: 100%; }
+.front-lead .dx-tile { aspect-ratio: 16 / 9; padding: 6% 6% 5%; }
+.front-lead .dx-tile b { font-size: 28px; }
+.dx-art .dx-tile { margin: 6px 0 18px; aspect-ratio: 16 / 7; padding: 5% 6%; border-radius: 16px; }
+.dx-art .dx-tile b { font-size: 30px; }
+@media (max-width: 599px) {
+  .dx-list .dx-tile, .dx-list img { width: 110px; }
+  .dx-list .dx-tile b { font-size: 11px; -webkit-line-clamp: 3; }
+  .dx-list .dx-tile .dt-top span, .dx-list .dx-tile .dt-rg { display: none; }
+  .front-list .dx-tile { width: 96px; }
+  .front-lead .dx-tile b, .dx-art .dx-tile b { font-size: 20px; }
+}
+/* 札が縦に折れないように */
+.rg, .lock, .free, .fl-new { white-space: nowrap; flex: none; }
+.dx-meta { flex-wrap: wrap; row-gap: 4px; }

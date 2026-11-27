@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
+import { DxThumb } from '@/components/DxThumb';
 import { dxPoint, dxPosts } from '@/lib/dx';
 import { LINKS } from '@/lib/site';
 
@@ -24,10 +25,7 @@ export default function DxList() {
         {posts.map((p) => (
           <li key={p.slug}>
             <Link href={`/dx/${p.slug}/`}>
-              {p.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.image} alt="" loading="lazy" />
-              )}
+              <DxThumb p={p} className="dx-img" />
               <span className="dx-body">
                 <span className="dx-meta">
                   <time>{p.dateJst.replaceAll('-', '.')}</time>
