@@ -30,6 +30,13 @@ const decode = (s) =>
 const SKIP = [/^おはようございます/, /^━+$/, /^＝+$/, /読者の支援によって成り立っています/, /^加藤浩晃のヘルスケアイノベーション通信[　\s]*vol/, /^それでは、今日のニュースです/, /^(月|火|水|木|金|土|日)曜日です。/];
 const COUNTRY = /米国|アメリカ|米 ?CMS|米FDA|FDA|CMS|英国|イギリス|NHS|欧州|EU|ドイツ|フランス|中国|インド|シンガポール|韓国|台湾|オーストラリア|カナダ|イスラエル|OpenAI|Google|Apple|Amazon|Microsoft|Epic|Oura|Rock Health|HLTH|Nvidia|NVIDIA/;
 
+/** Substack の画像変換URLから、元の画像ファイルのURLを取り出す（変換URLはブラウザによって表示されないため） */
+function origImage(u) {
+  if (!u) return null;
+  const i = u.indexOf('/https%3A');
+  return i >= 0 ? decodeURIComponent(u.slice(i + 1)) : u;
+}
+
 function parse(post) {
   const html = post.body_html || '';
   // 段落ごとに分ける（画像・ボタンは捨てる）
@@ -72,7 +79,7 @@ function parse(post) {
     // 日本時間の朝に配信（UTC の前日 22時）なので、日本時間の日付にする
     dateJst: new Date(Date.parse(post.post_date) + 9 * 3600e3).toISOString().slice(0, 10),
     title: headline,
-    image: post.cover_image || null,
+    image: origImage(post.cover_image),
     url: post.canonical_url || `${BASE}/p/${post.slug}`,
     region: COUNTRY.test(text) ? '海外' : '国内',
     intro: intro.map((x) => x.text).filter(Boolean),

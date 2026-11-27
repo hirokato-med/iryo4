@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-27T10:09:53.957Z",
+ "updatedAt": "2026-11-27T10:14:43.641Z",
  "posts": [
   {
    "slug": "1127vol186chatgptwebmd-igniteopenai",
@@ -1137,6 +1137,559 @@
     "目標ができると、診療報酬、薬価、介護報酬の改定は、この数字から逆算して決まるようになってしまいます。"
    ],
    "paid": false
+  },
+  {
+   "slug": "1120vol179lancet-digital-health24",
+   "vol": 179,
+   "date": "2026-11-19",
+   "dateJst": "2026-11-20",
+   "title": "Lancet Digital Health、ウェアラブルは「24時間ずっと着ける」が前提でなくていいという論考、必要な時間は病気ごとに違う",
+   "image": "https://substackcdn.com/image/fetch/$s_!RDDB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F126d045c-437f-4700-b559-67e82299812f_885x441.png",
+   "url": "https://hiroakikato.substack.com/p/1120vol179lancet-digital-health24",
+   "region": "国内",
+   "intro": [
+    "11月17日に、Lancet Digital Healthに、ウェアラブルを着けている時間についての論考が出ました！",
+    "ウェアラブルは24時間ずっと着けるのが当たり前になっていますが、全員にそれが必要なのかを問い直す内容です。",
+    "…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1119vol178cb-insights50ai",
+   "vol": 178,
+   "date": "2026-11-18",
+   "dateJst": "2026-11-19",
+   "title": "CB Insights、デジタルヘルスの有望スタートアップ50社を発表、今年は「AIが診療の一部を担う」会社が並ぶ",
+   "image": "https://substackcdn.com/image/fetch/$s_!Lmf4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5efa47d9-cba7-4ebc-9b74-9942e236ca5d_1024x890.jpeg",
+   "url": "https://hiroakikato.substack.com/p/1119vol178cb-insights50ai",
+   "region": "国内",
+   "intro": [
+    "11月13日のメルマガで、OuraがCounsel Healthを買収すると書きました。",
+    "11月16日に、米国のCB Insightsが毎年出している、デジタルヘルスの有望なスタートアップ50社のリストが公開されました！",
+    "実はCouns…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1118vol177rock-healthaiopenaiai",
+   "vol": 177,
+   "date": "2026-11-17",
+   "dateJst": "2026-11-18",
+   "title": "Rock Healthレビュー、ヘルスケアAIは「大振り」の勝負が続く、OpenAIは今ある医療のソフトを人と同じように操作するAIを公開",
+   "image": "https://substackcdn.com/image/fetch/$s_!uGA4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6b9afbf7-a2b4-49e1-8ce5-9a680c4a27c6_837x554.png",
+   "url": "https://hiroakikato.substack.com/p/1118vol177rock-healthaiopenaiai",
+   "region": "海外",
+   "intro": [
+    "今週のRock Weeklyは11月16日付で、タイトルは「Swinging for the fences」。",
+    "野球で「ホームランを狙って大振りする」という意味で、ヘルスケアAIで大きな勝負が続いているという内容でした。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1117vol176appleopenevidenceai",
+   "vol": 176,
+   "date": "2026-11-16",
+   "dateJst": "2026-11-17",
+   "title": "Apple、OpenEvidenceと組んでAIに健康の質問ができるアプリの研究を開始、答えには医学論文の出典が付く",
+   "image": null,
+   "url": "https://hiroakikato.substack.com/p/1117vol176appleopenevidenceai",
+   "region": "海外",
+   "intro": [
+    "8月3日のメルマガで、OpenAIがChatGPT Healthを全米に開放して、健康の相談が週に3億件あると書きました。",
+    "今回、Appleも11月15日に、AIに健康の質問ができるアプリを出しました。",
+    "ただ、今回は製品としての発売の前に、まず研究として始めています。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1116vol17518hospex",
+   "vol": 175,
+   "date": "2026-11-15",
+   "dateJst": "2026-11-16",
+   "title": "今週の注目、今日は介護報酬改定で「処遇改善と生産性向上」の議論、明日は医療保険制度改革、18日から病院向け展示会のHOSPEX",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/00aabfa1-6d65-4714-b28d-98927c304486_1400x672.png",
+   "url": "https://hiroakikato.substack.com/p/1116vol17518hospex",
+   "region": "国内",
+   "intro": [
+    "自分がやっている「Healthcare Business News」では、毎週、次の週の決算、国の会議、学会やイベントをまとめた「来週の注目」を出しています。",
+    "その中から、今週見ておきたいものを3つに絞って紹介します。",
+    "そ…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1115vol174lancet-digital-healthai13640",
+   "vol": 174,
+   "date": "2026-11-14",
+   "dateJst": "2026-11-15",
+   "title": "Lancet Digital Health、電子カルテの記録だけで「体の年齢」を出すAI、体の年齢が実際の年齢より1歳進むごとに死亡リスクが36%高くなる、差が開くのは40代",
+   "image": "https://substackcdn.com/image/fetch/$s_!XAnh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8b142691-dd82-49ab-a593-d216a11248ba_810x473.png",
+   "url": "https://hiroakikato.substack.com/p/1115vol174lancet-digital-healthai13640",
+   "region": "国内",
+   "intro": [
+    "同じ50歳でも、体を見ていくと、45歳相当の人もいれば55歳相当の人もいます。",
+    "この「体の年齢」を、新しい検査をせずに電子カルテの記録だけで出す論文が、11月12日に出ました。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1114vol173pmdaaipmda",
+   "vol": 173,
+   "date": "2026-11-13",
+   "dateJst": "2026-11-14",
+   "title": "PMDA、薬や医療機器の開発・申請の仕事でAIを使うときの「基本的考え方」を公表、最終的な責任は人間が担う、対象には審査をするPMDA自身も入る",
+   "image": "https://substackcdn.com/image/fetch/$s_!wWp7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F14cf258b-3445-4792-89b7-24e6bc6c932c_844x585.png",
+   "url": "https://hiroakikato.substack.com/p/1114vol173pmdaaipmda",
+   "region": "国内",
+   "intro": [
+    "11月11日のメルマガで、米国では医療AIを確かめる責任が、国の認証からAIを買う病院の側に移ったと書きました。",
+    "日本ではPMDAが11月2日に、薬や医療機器の会社が仕事でAIを使うときの考え方を出しています。",
+    "…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1113vol172ouraaicounsel-health625001000600",
+   "vol": 172,
+   "date": "2026-11-12",
+   "dateJst": "2026-11-13",
+   "title": "Oura、AIと医師で診療をするCounsel Healthを6億2500万ドル（約1000億円）で買収、指輪で「測る」会社が「診る」側へ、会員は600万人超",
+   "image": "https://substackcdn.com/image/fetch/$s_!4Vei!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb3dc8ceb-2572-4145-9b6a-927a3b2f98ca_768x576.png",
+   "url": "https://hiroakikato.substack.com/p/1113vol172ouraaicounsel-health625001000600",
+   "region": "海外",
+   "intro": [
+    "10月3日のメルマガで、Ouraが上場を延期したことを書きました。",
+    "そのOuraが11月10日に、AIと医師で診療をする会社を買うと発表しました！！"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1112vol171google-cloudaigemini-for",
+   "vol": 171,
+   "date": "2026-11-11",
+   "dateJst": "2026-11-12",
+   "title": "Google Cloud、病院と保険会社向けのAIエージェント「Gemini for healthcare」を発表、電子カルテは読むだけで書き込まない、AnthropicやOpenAIのAIも選べる",
+   "image": "https://substackcdn.com/image/fetch/$s_!064K!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcde0b21f-b7b8-4070-9fa4-56c1ac17d09f_1165x600.png",
+   "url": "https://hiroakikato.substack.com/p/1112vol171google-cloudaigemini-for",
+   "region": "海外",
+   "intro": [
+    "11月8日のメルマガで、電子カルテ最大手のEpicが、定型の再診の一部をAIエージェントに任せる構想を書きました。",
+    "今日はGoogleの側の動きで、11月10日にGoogle Cloudが、病院と保険会社向けのAIエージェントを発表しました！！"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1111vol170rock-healthai",
+   "vol": 170,
+   "date": "2026-11-10",
+   "dateJst": "2026-11-11",
+   "title": "Rock Healthレビュー、米国は薬の中間業者と保険の販売に「透明性」を求める一方で、医療AIは透明性の義務を外し、確かめる責任は買う病院へ ",
+   "image": "https://substackcdn.com/image/fetch/$s_!1FGO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5680b475-ae6e-45a4-bfd5-425734437aa7_828x521.png",
+   "url": "https://hiroakikato.substack.com/p/1111vol170rock-healthai",
+   "region": "海外",
+   "intro": [
+    "今週のRock Weeklyは11月9日付で、タイトルは「With great power」。",
+    "「大きな力を手にしたら」という意味で、11月3日の中間選挙で多数派が入れ替わった議会が、その力をどう使うかという内容でした。",
+    "11月6…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1110vol1695",
+   "vol": 169,
+   "date": "2026-11-09",
+   "dateJst": "2026-11-10",
+   "title": "政府の日本成長戦略会議、年末に作る実行計画の重点項目に「革新的デバイスを活用した先端医療」、医療機器を今後5年で稼ぐ分野に位置づける",
+   "image": "https://substackcdn.com/image/fetch/$s_!XUJD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc51685ce-85ee-4dd8-af0f-1cd3f335a7a6_1671x941.jpeg",
+   "url": "https://hiroakikato.substack.com/p/1110vol1695",
+   "region": "国内",
+   "intro": [
+    "11月5日のメルマガで、財務省が美容医療に負担金を求める案を書きました。",
+    "今日は同じ政府でも、医療にお金を「出す」側の会議を取り上げます。",
+    "11月6日に総理官邸で開かれた日本成長戦略会議で、医療機器が重点項目に入りました！！"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "119vol168nejm-aiai2ai68ai",
+   "vol": 168,
+   "date": "2026-11-08",
+   "dateJst": "2026-11-09",
+   "title": "NEJM AI、医師の仕事のうちAIで置き換えられる割合を専門科ごとに測定、米国の公的保険の支払いの2割はAIができる仕事、皮膚科は68%が手を使う処置、医師の多い内科と家庭医は「AIの使われ方」で決まる",
+   "image": "https://substackcdn.com/image/fetch/$s_!9eOE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F06f9d778-04ee-45a8-a449-659afa0b944e_798x423.png",
+   "url": "https://hiroakikato.substack.com/p/119vol168nejm-aiai2ai68ai",
+   "region": "海外",
+   "intro": [
+    "昨日のメルマガで、Epicが定型の再診の一部をAIエージェントに任せる構想を書きました。",
+    "今日はその続きで、医師の仕事のうちどれくらいをAIが置き換えられるのかを、専門科ごとに測った論文の話です。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "118vol167epicai4ai",
+   "vol": 167,
+   "date": "2026-11-07",
+   "dateJst": "2026-11-08",
+   "title": "Epic、定型の再診の一部をAIエージェントに任せる構想を検討、科によっては外来の4割が軽い定期の再診、AIは病院が決めた手順に沿って動き医師が監督する ",
+   "image": null,
+   "url": "https://hiroakikato.substack.com/p/118vol167epicai4ai",
+   "region": "海外",
+   "intro": [
+    "10月8日のメルマガでユタ州のAIが初回の処方を出す試験を、10月11日のメルマガで診察の前にAIが患者と話す研究を書きました。",
+    "今日はその流れで、電子カルテの会社そのものが「診察の一部をAIに任せる」構想を話し始めました。",
+    "それ…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "117vol166naturegoogleai",
+   "vol": 166,
+   "date": "2026-11-06",
+   "dateJst": "2026-11-07",
+   "title": "Nature、Googleが腕時計の光センサーと加速度センサーだけで高血圧を見つけるAIを検証、カフがなくても健診の血圧測定より多く見つけた",
+   "image": "https://substackcdn.com/image/fetch/$s_!1fw-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F039c2f46-9549-469d-862e-59d5ceb42723_819x471.png",
+   "url": "https://hiroakikato.substack.com/p/117vol166naturegoogleai",
+   "region": "海外",
+   "intro": [
+    "10月5日のメルマガでApple Watchの「高血圧パターンの通知」を、10月15日のメルマガでFitbit Edgeの「血圧の傾向」を書きました。",
+    "今日はその2つの間に入る話で、Googleの研究チームが、腕時計で高血圧を見つける仕組みをNat…"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "116vol165rock-healthaca15",
+   "vol": 165,
+   "date": "2026-11-05",
+   "dateJst": "2026-11-06",
+   "title": "Rock Healthレビュー、米中間選挙は医療の「値段」が最大の争点、ACAの補助金が切れて保険料は来年15%上げ、民主党が上下両院を取っても大統領の拒否権が残る ",
+   "image": "https://substackcdn.com/image/fetch/$s_!3sYM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8d68c85-4902-4f90-89ac-e029736a29d3_837x617.png",
+   "url": "https://hiroakikato.substack.com/p/116vol165rock-healthaca15",
+   "region": "海外",
+   "intro": [
+    "金曜日ですが、今週はRock Healthレビューの回です！！",
+    "水曜日はJAMAの論文を先にしたので、2日ずらしました。",
+    "今週のRock Weeklyは、11月3日の米国の中間選挙の前日に出た号です。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "115vol164",
+   "vol": 164,
+   "date": "2026-11-04",
+   "dateJst": "2026-11-05",
+   "title": "財務省、美容医療を行う医療機関から医師・看護師の人数に応じて負担金を集める「医療人材確保基金」を提案、美容の合併症は保険給付の対象外と明確化、開業ずみの診療所も含めた需給調整まで踏み込む",
+   "image": "https://substackcdn.com/image/fetch/$s_!FQQU!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feaeba6ef-85c3-4cab-a6a0-a42723a885c5_1074x739.png",
+   "url": "https://hiroakikato.substack.com/p/115vol164",
+   "region": "国内",
+   "intro": [
+    "今日は財務省と美容医療の話です！！",
+    "10月26日のメルマガで、財務省が財政審で「医学部定員を確実に減る仕組みにせよ」と主張した話を書きました。",
+    "今日はその続きで、11月4日の財政審に財務省が出した社会保障の資料から、医療の部分を見ていきます。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "114vol163jamamedicareai321",
+   "vol": 163,
+   "date": "2026-11-03",
+   "dateJst": "2026-11-04",
+   "title": "JAMA、Medicareの「AIで事前承認」試験は開始3か月で対象の医療行為を21%減らした、半年で減り方は弱まり、減った医療が無駄だったか必要だったかは分からない ",
+   "image": "https://substackcdn.com/image/fetch/$s_!J8Z7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fee251dee-4d63-44f6-b28f-167f277d229f_797x468.png",
+   "url": "https://hiroakikato.substack.com/p/114vol163jamamedicareai321",
+   "region": "国内",
+   "intro": [
+    "今日は米国の公的保険Medicareと、AIで医療費を減らす試験の話です！！",
+    "10月7日のメルマガで、Rock Healthの「病院のAIが請求を増やし、保険会社のAIがそれを削る」という話を書きました。",
+    "今日はその「削る側のAI」を国が使ったらどうなったかの、最初の学術誌のデータです。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "112vol161zocdocaigeminiamazonaiai730",
+   "vol": 161,
+   "date": "2026-11-01",
+   "dateJst": "2026-11-02",
+   "title": "Zocdoc、診療予約の仕組みをAIエージェントに開放、GeminiとAmazonのAIが患者の代わりに医師を探して予約を取る、AIからのアクセスは7月から30倍に",
+   "image": "https://substackcdn.com/image/fetch/$s_!Fsm5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff67b2d4b-7e6d-4e2c-8839-b49162e10d41_1041x537.png",
+   "url": "https://hiroakikato.substack.com/p/112vol161zocdocaigeminiamazonaiai730",
+   "region": "海外",
+   "intro": [
+    "今日は米国の診療予約サイトのZocdocの話です！！",
+    "10月23日のメルマガで、Googleが「個人の健康エージェント」の設計図をNatureに出した話を書きました。",
+    "患者の代わりにAIが動く時代に、医師の予約はどこで取るのか。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "111vol160googleaiaiai",
+   "vol": 160,
+   "date": "2026-10-31",
+   "dateJst": "2026-11-01",
+   "title": "Google、シンガポールの公的医療にAIをまとめて入れる、病院は「AIの共同臨床医」を試し、国は住民にAIコーチを配り、国の側は「エビデンスが出るまで実臨床に出さない」と宣言 ",
+   "image": "https://substackcdn.com/image/fetch/$s_!dwXK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F37f53fd3-f90f-4818-a8d3-fb76a8783953_873x418.png",
+   "url": "https://hiroakikato.substack.com/p/111vol160googleaiaiai",
+   "region": "海外",
+   "intro": [
+    "11月になりました。今日はGoogleと国の話です！！",
+    "10月23日のメルマガで、Googleが「個人の健康エージェント」の設計図をNatureに出した話を書きました。",
+    "今日はその設計図が、論文の外に出て、一つの国の医療の中に入り始めました。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1031vol159anthropic109ai",
+   "vol": 159,
+   "date": "2026-10-30",
+   "dateJst": "2026-10-31",
+   "title": "Anthropic、米国で上場を申請、目論見書に「製薬10社のうち9社が顧客」と「AIの誤りが患者の害につながりうる」と記載",
+   "image": "https://substackcdn.com/image/fetch/$s_!eaZb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb354a65-d725-4b3c-8154-3a93ec077ae9_1025x617.png",
+   "url": "https://hiroakikato.substack.com/p/1031vol159anthropic109ai",
+   "region": "海外",
+   "intro": [
+    "9月25日のメルマガでOuraの上場、9月28日のメルマガでレイヤードの上場を書きました。",
+    "今日はその続きで、Claudeを作っているAnthropicが米国で上場の申請書を出したので、その中に医療がどう書かれているかを読んでいきます。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1030vol158applefda",
+   "vol": 158,
+   "date": "2026-10-29",
+   "dateJst": "2026-10-30",
+   "title": "Apple、FDAで取った医療機器の承認、日本に持ってくると「医療機器でない」 ",
+   "image": "https://substackcdn.com/image/fetch/$s_!bUB7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa788a951-6531-4e45-ba71-a049cab41513_970x582.png",
+   "url": "https://hiroakikato.substack.com/p/1030vol158applefda",
+   "region": "海外",
+   "intro": [
+    "10月5日のメルマガで、「Apple Watchの高血圧の通知が日本では使えない、センサーが変わると薬事をやり直すから」という話を書きました。",
+    "Apple Watchは体に当てて数字を取る側の話でしたが、",
+    "取ったCTやMRIの画像を画面に映す側にも、医療機器になるかならないかの線引きがあります。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1029vol157vera-health1219080ai28504openevidence",
+   "vol": 157,
+   "date": "2026-10-28",
+   "dateJst": "2026-10-29",
+   "title": "Vera Health、社員12人・広告費ゼロで190か国80万人の医師が使う臨床AI検索が2850万ドルを調達、米国の医師の4割を押さえたOpenEvidenceに、後発は「米国の外」と「短い答え」で挑む ",
+   "image": null,
+   "url": "https://hiroakikato.substack.com/p/1029vol157vera-health1219080ai28504openevidence",
+   "region": "海外",
+   "intro": [
+    "8月14日のメルマガで、米国の医師の4割が毎日使う臨床AI検索のOpenEvidenceを取り上げて、9月5日にはその続編を書きました。",
+    "あの市場に、後発の会社が本気で入ってきています。",
+    "Vera Healthという会社が、10月27日にシリーズAで2,850万ドル（約45億円）を集めました。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1028vol156rock-healthm-and-a1711",
+   "vol": 156,
+   "date": "2026-10-27",
+   "dateJst": "2026-10-28",
+   "title": "Rock Healthレビュー、デジタルヘルスのM&Aは今年171件で去年1年分に迫る、買い手は「先に組んで、結果を見てから買う」、提携は買収の予行演習になった ",
+   "image": "https://substackcdn.com/image/fetch/$s_!bGUj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F598dc550-0f98-4760-9e14-8a64bc39b6f8_824x610.png",
+   "url": "https://hiroakikato.substack.com/p/1028vol156rock-healthm-and-a1711",
+   "region": "海外",
+   "intro": [
+    "今週のRock Weeklyは、デジタルヘルスのM&Aの話です。",
+    "タイトルは「Due diligence before “I do”」。",
+    "「結婚の誓いの前にデューデリジェンスを」という洒落で、中身は「買う前に、まず一緒にやってみる」という話でした。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1027vol155redesign-health3000",
+   "vol": 155,
+   "date": "2026-10-26",
+   "dateJst": "2026-10-27",
+   "title": "Redesign Health、イスラエルの病院が作った「病院の中で会社を作る仕組み」と合併して企業価値3,000億円に、病院を「コストセンター」から「会社を生む場所」に変える",
+   "image": null,
+   "url": "https://hiroakikato.substack.com/p/1027vol155redesign-health3000",
+   "region": "海外",
+   "intro": [
+    "先週の木曜日に、米国のRedesign Healthという会社が、イスラエルのシェバ医療センターのイノベーション部門ARC Globalと合併すると発表しました！",
+    "病院向けのコンサルティング会社AVIAも一緒に買収するそうです。",
+    "合併後の企業価値はおよそ20億ドル（約3160億円）と報じられています。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1026vol154202932",
+   "vol": 154,
+   "date": "2026-10-25",
+   "dateJst": "2026-10-26",
+   "title": "財務省、医学部定員を「確実に減る仕組み」にせよと財政審で主張、医師は2029年から32年に足りる見込み、総数の議論は終わって「どこで誰が診るか」の議論に入る ",
+   "image": "https://substackcdn.com/image/fetch/$s_!qxDA!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F443a0991-f467-4b50-aaae-5adba7633bca_1053x741.png",
+   "url": "https://hiroakikato.substack.com/p/1026vol154202932",
+   "region": "国内",
+   "intro": [
+    "先週の木曜日、財務省の財政制度等審議会（財政審）で、医学部定員の話が出ました。",
+    "財務省は「医学部定員の削減が確実に図られるような仕組みにすべき」と言っています！",
+    "資料は1枚ですが、これから数年の医師の数を決める1枚なので今日はこれを読んでいきます。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1025ai",
+   "vol": 153,
+   "date": "2026-10-24",
+   "dateJst": "2026-10-25",
+   "title": "イーロン・マスク、「人型ロボットの数が人間を超える」「お金は物理の単位に戻る」「国の借金はAIとロボットで返す」",
+   "image": "https://substackcdn.com/image/fetch/$s_!3OLL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F398b0881-d4b9-4feb-b7a2-d577b130db37_659x532.png",
+   "url": "https://hiroakikato.substack.com/p/1025ai",
+   "region": "国内",
+   "intro": [
+    "この1か月、イーロン・マスク氏がAIとロボットについていろいろな場所で話しています。",
+    "決算説明会、ポッドキャスト、ホワイトハウスの記者団への発言などです。",
+    "1つ1つは断片ですが並べると1つの世界観になっていくので、今日はそれを整理して医療の側から考えていきます。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1024vol152jama-network-open",
+   "vol": 152,
+   "date": "2026-10-23",
+   "dateJst": "2026-10-24",
+   "title": "JAMA Network Open、けがをした子どものためにビデオ診療を用意したら、半分以上で使われなかった、理由は機械の不具合ではなく「専門医が気づかなかった」「手が空いていなかった」 ",
+   "image": "https://substackcdn.com/image/fetch/$s_!919n!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe97c3aab-24c9-4db8-be34-68c837b620ba_807x451.png",
+   "url": "https://hiroakikato.substack.com/p/1024vol152jama-network-open",
+   "region": "国内",
+   "intro": [
+    "その前に、みなさんにぜひ使ってもらいたいものがあります！！",
+    "ヘルスケアビジネスのニュースをたくさんある中から選んで、自分が全部に対してコメントをしているサービス『Healthcare Business News』です。",
+    "◎Healthcare Business News（無料・登録不要です）"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
+  },
+  {
+   "slug": "1023vol151naturegoogle3aiai",
+   "vol": 151,
+   "date": "2026-10-22",
+   "dateJst": "2026-10-23",
+   "title": "Nature、Googleが「個人の健康エージェント」の設計図を公開、データ分析・医学知識・コーチの3つのAIを司会のAIがまとめる、専門家には差が見えて利用者には見えなかった ",
+   "image": "https://substackcdn.com/image/fetch/$s_!XQLb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fec1fa2fa-67e8-4fca-b169-343eac052683_843x514.png",
+   "url": "https://hiroakikato.substack.com/p/1023vol151naturegoogle3aiai",
+   "region": "海外",
+   "intro": [
+    "10月15日のメルマガで、GoogleのFitbit Edgeと「月10ドルのAIコーチ」の話を書きました。",
+    "そのAIコーチの中身にあたる研究が、10月21日にNatureに出ました。",
+    "Google ResearchとGoogle DeepMindのチームによる論文です。"
+   ],
+   "sources": [],
+   "body": [],
+   "view": [],
+   "summary": [],
+   "paid": true
   }
  ]
 }

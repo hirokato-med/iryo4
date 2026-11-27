@@ -11,7 +11,8 @@ export type DxPost = {
 export function dxPosts(): DxPost[] {
   const p = join(process.cwd(), 'data', 'dx.json');
   if (!existsSync(p)) return [];
-  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length);
+  const fix = (u: string | null) => (u && u.includes('/https%3A') ? decodeURIComponent(u.slice(u.indexOf('/https%3A') + 1)) : u);
+  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => ({ ...x, image: fix(x.image) }));
 }
 
 /** 一覧・カード用のひとこと（「今回の話で一番のポイントは」の一文を優先） */
