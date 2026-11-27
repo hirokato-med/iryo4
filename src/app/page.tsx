@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { A, Chapter, Footer, Header } from '@/components/Chrome';
+import { A, Chapter, Footer, Header, Mark } from '@/components/Chrome';
 import { KatoAvatar, LeadStory, NewsItem } from '@/components/News';
 import { clip, data, featureNews, formatDate, insight, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
 import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_KKR, SOURCE_MOF } from '@/lib/site';
@@ -178,7 +178,7 @@ export default function Home() {
                 </span>
                 <span className="ev-y">2040年へ</span>
                 <b className="ev-t">0次予防（設計医療）</b>
-                <span className="ev-d">治療中心から、健康を設計する医療へ</span>
+                <span className="ev-d">治療中心から、<wbr />健康を設計する医療へ</span>
               </li>
             </ol>
 
@@ -251,7 +251,7 @@ export default function Home() {
               </div>
             </div>
             <p className="src-note">
-              出典：<a href={SOURCE_MOF.url}>{SOURCE_MOF.label}</a>
+              出典：<a href={SOURCE_MOF.url} target="_blank" rel="noopener">{SOURCE_MOF.label}　講演資料（PDF）↗</a>
             </p>
           </div>
         </section>
@@ -375,28 +375,48 @@ export default function Home() {
             <Chapter no="02" verb="理解する" title="解説・特集" lead="変化を体系的に理解する。技術には解決する課題を、制度には実現の条件を添えて。" more={{ href: '/insights/', label: '解説・特集の一覧' }} />
             <div className="und-grid">
               <Link className="essay" href="/iryo4/">
-                <Visual k="featIryo4" className="feat-img" />
-                <span className="essay-k">基本概念</span>
-                <span className="essay-mark">
-                  医療<em>4.0</em>
-                </span>
+                {imageSrc('featIryo4') ? (
+                  <Visual k="featIryo4" className="feat-img" />
+                ) : (
+                  <span className="cover cover-iryo4" aria-hidden>
+                    <span className="cv-logo">
+                      <Mark size={64} />
+                      <span>
+                        医療<em>4.0</em>
+                      </span>
+                    </span>
+                    <span className="cv-flow">
+                      <i className="f1">多角化</i>
+                      <i className="f2">個別化</i>
+                      <i className="f3">主体化</i>
+                      <b>→ 2040 0次予防</b>
+                    </span>
+                  </span>
+                )}
+                <span className="essay-k">基本概念・文 加藤浩晃</span>
                 <h3>医療4.0とは何か ── 2020〜2040年の医療を、3つの変化で読む</h3>
                 <p>医療との接点が日常へ広がり、一人ひとりに合う医療が届き、本人が主体的に関わる。その現在地と、実現に必要な条件を考えます。</p>
-                <span className="essay-by">文・加藤浩晃</span>
+                <span className="essay-go">読む →</span>
               </Link>
               {[
-                ai && { i: ai, num: '67', unit: '品目', cap: 'PMDAの一覧でAI活用とされた承認品目（2026年6月時点）', g: 'device', img: 'featAi' as ImageKey },
-                tele && { i: tele, num: '31', unit: '事業', cap: '2015〜2026年のオンライン診療の事業', g: 'dx', img: 'featTele' as ImageKey },
+                ai && { i: ai, num: '67', unit: '品目', cap: 'PMDAの一覧でAI活用とされた承認品目（2026年6月時点）', k: '特集・AI医療機器', g: 'ai', img: 'featAi' as ImageKey },
+                tele && { i: tele, num: '31', unit: '事業', cap: '2015〜2026年のオンライン診療の事業', k: '特集・オンライン診療', g: 'tele', img: 'featTele' as ImageKey },
               ]
                 .filter((x): x is NonNullable<typeof x> => !!x)
-                .map(({ i, num, unit, cap, g, img }) => (
-                  <a key={i.slug} className={`stat-card g-${g}`} href={LINKS.dbArticle(i.slug)}>
-                    <Visual k={img} className="feat-img" />
-                    <span className="stat">
-                      <b>{num}</b>
-                      {unit}
-                    </span>
-                    <span className="stat-cap">{cap}</span>
+                .map(({ i, num, unit, cap, k, g, img }) => (
+                  <a key={i.slug} className={`stat-card sc-${g}`} href={LINKS.dbArticle(i.slug)}>
+                    {imageSrc(img) ? (
+                      <Visual k={img} className="feat-img" />
+                    ) : (
+                      <span className="cover cover-stat">
+                        <span className="cv-k">{k}</span>
+                        <span className="stat">
+                          <b>{num}</b>
+                          {unit}
+                        </span>
+                        <span className="stat-cap">{cap}</span>
+                      </span>
+                    )}
                     <h3>{shortTitle(i.title)}</h3>
                     <p className="clamp2">{i.summary}</p>
                     <span className="by">HealthtechDB 編集部・{formatDate(i.date)}</span>

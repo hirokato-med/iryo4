@@ -111,7 +111,7 @@ export default function Iryo4Page() {
             <li>みんなの介護 賢人論 加藤浩晃インタビュー（2022年1月31日）<br />https://www.minnanokaigo.com/news/special/hiroakikato/</li>
             <li>『医療4.0』（2018年）公開紹介 https://webview.isho.jp/book/detail/abs/10.24630/9784822256104</li>
             <li>『医療4.0 実践編』（2022年）公開紹介と目次 https://webview.isho.jp/book/detail/abs/10.24630/9784296104420</li>
-            <li>{SOURCE_MOF.label}<br />{SOURCE_MOF.url}</li>
+            <li><a href={SOURCE_MOF.url} target="_blank" rel="noopener">{SOURCE_MOF.label}　講演資料（PDF）↗</a></li>
           </ol>
           <p className="draft">試作版の原稿です。企画書（2026年11月26日）と、2026年2月19日の財務総合政策研究所での講演資料をもとに構成しています。公開前に本人の確認と加筆を行います。</p>
         </article>

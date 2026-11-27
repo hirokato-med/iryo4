@@ -194,7 +194,7 @@ img { max-width: 100%; display: block; }
 .ev-d { font-size: 11.5px; color: var(--sub); line-height: 1.5; }
 .eras li.now { background: var(--grad-soft); }
 .eras li.now .ev-v, .eras li.now .ev-v b { color: #1f8fd0; }
-.eras li.next { background: linear-gradient(120deg, var(--s-diversify), var(--s-personalize) 55%, var(--s-empower)); color: #fff; }
+.eras li.next { background: linear-gradient(135deg, #1f9ad9, #00a89c 60%, #2fa85a); color: #fff; box-shadow: 0 10px 22px -16px rgba(0, 120, 140, 0.7); }
 .eras li.next .ev-v, .eras li.next .ev-y, .eras li.next .ev-d { color: rgba(255, 255, 255, 0.9); }
 /* 3枚のカード */
 .shift3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -950,3 +950,32 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .thought:hover { transform: translateY(-2px); transition: transform 0.15s; }
 .thought .th-body small { color: #4a5363; }
 .thought .th-go { color: #fff; background: linear-gradient(90deg, #1f9ad9, #00a89c 55%, #2fa85a); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+
+/* 解説・特集：仮の画像枠をやめ、スライドの色の「表紙」にする */
+.cover { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: -22px -22px 14px; padding: 22px 24px; aspect-ratio: 1200 / 630; overflow: hidden; }
+.essay .cover { margin: -24px -24px 14px; padding: 26px 28px; }
+.cover-iryo4 { background: linear-gradient(120deg, #eaf7fe, #e6f8f3 50%, #fff6df); }
+.cover-iryo4::after { content: ''; position: absolute; right: -50px; top: -50px; width: 220px; height: 220px; border-radius: 50%; border: 22px solid rgba(53, 180, 244, 0.12); }
+.cv-logo { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.cv-logo > span { font-size: 46px; font-weight: 900; line-height: 1; color: var(--ink); }
+.cv-logo em { font-style: normal; font-family: var(--num); font-weight: 700; color: var(--slide-red); }
+.cv-flow { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cv-flow i { font-style: normal; font-size: 13px; font-weight: 800; color: #fff; border-radius: 999px; padding: 3px 12px; }
+.cv-flow .f1 { background: #00a89c; } .cv-flow .f2 { background: #1f9ad9; } .cv-flow .f3 { background: #f29100; }
+.cv-flow b { font-size: 13px; font-weight: 900; color: #1f8fd0; margin-left: 4px; }
+.essay { border-top: 0 !important; }
+.essay:hover { border-color: #1f9ad9; }
+.essay-k { color: #1f8fd0; }
+.essay-go { margin-top: auto; padding-top: 10px; width: fit-content; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #1f9ad9, #00a89c 55%, #2fa85a); border-radius: 999px; padding: 6px 16px; }
+.stat-card { border-top: 0 !important; }
+.sc-ai { --g: #1f9ad9; --c1: #1f9ad9; --c2: #00b8c4; }
+.sc-tele { --g: #2fa85a; --c1: #2fa85a; --c2: #8cc63f; }
+.cover-stat { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; gap: 4px; }
+.cover-stat::after { content: ''; position: absolute; right: -40px; bottom: -60px; width: 180px; height: 180px; border-radius: 50%; border: 18px solid rgba(255, 255, 255, 0.16); }
+.cover-stat .cv-k { font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 2px 10px; width: fit-content; }
+.cover-stat .stat { color: #fff; font-size: 16px; }
+.cover-stat .stat b { font-size: 64px; font-weight: 500; }
+.cover-stat .stat-cap { color: rgba(255, 255, 255, 0.92); }
+.stat-card:hover { border-color: var(--g); }
+.stat-card .by { margin-top: auto; }
+.eras li .ev-d { word-break: keep-all; overflow-wrap: anywhere; }
