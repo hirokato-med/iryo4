@@ -3,7 +3,7 @@
  * - 全号の一覧は sitemap.xml、本文は /api/v1/posts/{slug} から。
  * - 無料公開（audience=everyone）の号は記事として全文。有料の号（only_paid）は見出し・日付・冒頭だけ（paid: true）。
  *   メルマガは配信からしばらくすると有料に切り替わるので、無料で持っている号は毎回たしかめ、有料になったら冒頭だけにする。
- * - メルマガに画像がない号は、出典ページの公式画像（og:image）を使い、「画像：提供元」を付ける。
+ * - 画像は、出典ページの公式画像（og:image）があればそれを優先し、「画像：提供元」を付ける。なければメルマガの画像のまま。
  * - data/dx.json に貯めていく。
  * - 本文から、あいさつ・購読の案内・Q&A・編集後記・連絡先を除き、
  *   「ニュースの中身」「加藤浩晃の視点」「今日のまとめ」に分けて持つ。
@@ -144,8 +144,8 @@ async function main() {
     } catch {}
     await sleep(1200);
   }
-  // 無料の号で画像がないものは、出典ページの公式画像を入れる（取り込み済みの号にも）
-  for (const p of have.filter((x) => !x.paid && !x.image && x.sources?.length)) {
+  // 無料の号は、出典ページの公式画像を優先して入れる（取り込み済みの号にも。まだ公式画像になっていないものだけ）
+  for (const p of have.filter((x) => !x.paid && !x.creditUrl && x.sources?.length)) {
     const si = await sourceImage(p.sources[0]);
     if (si) Object.assign(p, { image: si.image, credit: si.credit, creditUrl: si.from });
   }
@@ -174,7 +174,7 @@ async function main() {
       const p = parse(post);
       if (!p.body.length && !p.view.length) { skipped++; continue; }
       p.paid = false;
-      if (!p.image) {
+      if (p.sources?.length) {
         const si = await sourceImage(p.sources[0]);
         if (si) Object.assign(p, { image: si.image, credit: si.credit, creditUrl: si.from });
       }

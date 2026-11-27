@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-27T10:14:43.641Z",
+ "updatedAt": "2026-11-27T14:15:46.917Z",
  "posts": [
   {
    "slug": "1127vol186chatgptwebmd-igniteopenai",
@@ -7,7 +7,7 @@
    "date": "2026-11-26",
    "dateJst": "2026-11-27",
    "title": "ChatGPTに病院の広告が出始める、WebMD IgniteがOpenAIと組んで米国の病院向けのサービスを開始、広告は回答に影響させない",
-   "image": "https://substackcdn.com/image/fetch/$s_!XTnI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f784d15-5070-4089-85a2-155877e20f9e_995x597.png",
+   "image": "https://webmdignite.com/sites/default/files/2026-11/chatgpt_image_for_press_release_11172026_final.jpg",
    "url": "https://hiroakikato.substack.com/p/1127vol186chatgptwebmd-igniteopenai",
    "region": "海外",
    "intro": [
@@ -190,7 +190,9 @@
     "OpenAIの規定では、医療の広告は事前に承認された広告主だけが出せて、広告はChatGPTの回答に影響しません。",
     "広告主は利用者の会話を見ることができず、本人や家族の病気について相談している会話には広告が出ません。"
    ],
-   "paid": false
+   "paid": false,
+   "credit": "画像：WebMD Ignite",
+   "creditUrl": "https://webmdignite.com/news/webmd-ignite-brings-chatgpt-advertising-health-systems"
   },
   {
    "slug": "1126vol185cms15",
@@ -832,7 +834,7 @@
    "date": "2026-11-21",
    "dateJst": "2026-11-22",
    "title": "Nature Medicine、カメラ1台で撮った「歩き方」から全身の健康状態を予測するAI、内臓脂肪から睡眠まで18の領域を調べる",
-   "image": "https://substackcdn.com/image/fetch/$s_!3Gvc!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F45ee3adf-c6ce-489f-8bd0-49d8675eb0f2_831x562.png",
+   "image": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41591-026-04724-9/MediaObjects/41591_2026_4724_Fig1_HTML.png",
    "url": "https://hiroakikato.substack.com/p/1122vol181nature-medicine1ai18",
    "region": "海外",
    "intro": [
@@ -983,7 +985,9 @@
     "脚の動きは代謝や体の衰えを、体幹の動きは睡眠や生活習慣を表していました。",
     "体に何も着けずに測れるので、健診や介護の現場に入れやすい方法だと思います。"
    ],
-   "paid": false
+   "paid": false,
+   "credit": "画像：Nature Medicine",
+   "creditUrl": "https://www.nature.com/articles/s41591-026-04724-9"
   },
   {
    "slug": "1121vol180203016",
