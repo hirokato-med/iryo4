@@ -74,7 +74,7 @@ export default function Home() {
                   <KatoAvatar size={52} />
                   <span className="th-body">
                     <b>医療4.0 への想い</b>
-                    <small>なぜ「医療4.0」をつくるのか —— 主宰 加藤浩晃</small>
+                    <small>なぜ医療4.0を提唱したのか —— 主宰 加藤浩晃</small>
                   </span>
                   <span className="th-go">読む →</span>
                 </Link>

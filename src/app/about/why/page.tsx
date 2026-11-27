@@ -20,7 +20,7 @@ export default function WhyPage() {
         <div>
           <div className="page-kicker">MESSAGE</div>
           <h1>医療4.0 への想い</h1>
-          <p>なぜ「医療4.0」をつくるのか —— 主宰 加藤浩晃</p>
+          <p>なぜ医療4.0を提唱したのか —— 主宰 加藤浩晃</p>
         </div>
       </div>
 
