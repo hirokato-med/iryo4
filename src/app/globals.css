@@ -941,3 +941,12 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 
 .dx-credit { margin: -12px 0 16px !important; font-size: 11.5px !important; color: var(--sub); text-align: right; }
 .dx-credit a { color: var(--sub) !important; }
+
+/* 「医療4.0 への想い」カード：スライドの6色の枠と、うすい色の地 */
+.thought { position: relative; border: 2px solid transparent !important; background:
+    linear-gradient(120deg, #f3fbff, #f2fbf6 55%, #fffbee) padding-box,
+    linear-gradient(90deg, #35b4f4, #00d6c9, #5ccc78, #f7ee00, #ffbe00, #ff1a1a) border-box !important;
+  box-shadow: 0 14px 30px -22px rgba(31, 143, 208, 0.6) !important; }
+.thought:hover { transform: translateY(-2px); transition: transform 0.15s; }
+.thought .th-body small { color: #4a5363; }
+.thought .th-go { color: #fff; background: linear-gradient(90deg, #1f9ad9, #00a89c 55%, #2fa85a); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
