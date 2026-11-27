@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { A, Chapter, Footer, Header, Mark } from '@/components/Chrome';
-import { KatoAvatar, LeadStory, NewsItem } from '@/components/News';
-import { clip, data, featureNews, formatDate, insight, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
-import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_KKR, SOURCE_MOF } from '@/lib/site';
+import { KatoAvatar, NewsItem } from '@/components/News';
+import { clip, data, formatDate, insight, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
+import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_MOF } from '@/lib/site';
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
@@ -43,8 +43,7 @@ const CATS = ['dx', 'device', 'digital', 'drug', 'service', 'policy', 'global', 
 export default function Home() {
   const c = data.db.counts;
   const dx = dxPosts().slice(0, 5); // 毎朝のメルマガから「医療DXの最前線」（新しい順。有料になった号も見出しは出す）
-  const lead = featureNews()[0];
-  const list = latestNews([lead.id], 6);
+  const list = latestNews([], 8);
   const usedInShifts = new Set<string>();
   const picks = weeklyPicks();
   const week = data.weekly[0];
@@ -318,7 +317,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <p className="src-note">出典：{SOURCE_KKR.label}</p>
           </div>
         </section>
 
@@ -333,14 +331,11 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-            <div className="know-grid">
-              {lead && <LeadStory a={lead} />}
-              <ul className="nlist">
-                {list.map((a) => (
-                  <NewsItem key={a.id} a={a} />
-                ))}
-              </ul>
-            </div>
+            <ul className="nlist nlist-2">
+              {list.map((a) => (
+                <NewsItem key={a.id} a={a} />
+              ))}
+            </ul>
 
             {week && (
               <div className="weekly">

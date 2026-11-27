@@ -979,3 +979,8 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .stat-card:hover { border-color: var(--g); }
 .stat-card .by { margin-top: auto; }
 .eras li .ev-d { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* トップのニュース：大きな1本をやめ、同じ大きさの記事を左右2列に */
+.nlist-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+.nlist-2 .ni:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+@media (max-width: 860px) { .nlist-2 { grid-template-columns: minmax(0, 1fr); } .nlist-2 .ni:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); } }
