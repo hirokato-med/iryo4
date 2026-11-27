@@ -8,11 +8,14 @@ export type DxPost = {
   region: '海外' | '国内'; paid?: boolean; intro: string[]; sources: { title: string; url: string }[]; body: DxBlock[]; view: DxBlock[]; summary: string[];
 };
 
+/** 海外の話かどうか（国名・海外の当局・企業・学術誌・調査会社の名前で判定） */
+const ABROAD = /米国|アメリカ|米 ?CMS|米FDA|FDA|CMS|英国|イギリス|NHS|欧州|EU|ドイツ|フランス|中国|インド|シンガポール|韓国|台湾|オーストラリア|カナダ|イスラエル|OpenAI|ChatGPT|Google|Apple|Amazon|Microsoft|Epic|Oura|Rock Health|HLTH|NVIDIA|Nvidia|Lancet|NEJM|JAMA|Nature|CB Insights|WHO|Mayo|Kaiser|Zocdoc|OpenEvidence|Anthropic|Gemini/;
+
 export function dxPosts(): DxPost[] {
   const p = join(process.cwd(), 'data', 'dx.json');
   if (!existsSync(p)) return [];
   const fix = (u: string | null) => (u && u.includes('/https%3A') ? decodeURIComponent(u.slice(u.indexOf('/https%3A') + 1)) : u);
-  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => ({ ...x, image: fix(x.image) }));
+  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => ({ ...x, image: fix(x.image), region: ABROAD.test(x.title) ? '海外' : x.region }));
 }
 
 /** 一覧・カード用のひとこと（「今回の話で一番のポイントは」の一文を優先） */

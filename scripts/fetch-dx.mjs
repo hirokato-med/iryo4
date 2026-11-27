@@ -28,7 +28,7 @@ const decode = (s) =>
     .trim();
 
 const SKIP = [/^おはようございます/, /^━+$/, /^＝+$/, /読者の支援によって成り立っています/, /^加藤浩晃のヘルスケアイノベーション通信[　\s]*vol/, /^それでは、今日のニュースです/, /^(月|火|水|木|金|土|日)曜日です。/];
-const COUNTRY = /米国|アメリカ|米 ?CMS|米FDA|FDA|CMS|英国|イギリス|NHS|欧州|EU|ドイツ|フランス|中国|インド|シンガポール|韓国|台湾|オーストラリア|カナダ|イスラエル|OpenAI|Google|Apple|Amazon|Microsoft|Epic|Oura|Rock Health|HLTH|Nvidia|NVIDIA/;
+const COUNTRY = /米国|アメリカ|米 ?CMS|米FDA|FDA|CMS|英国|イギリス|NHS|欧州|EU|ドイツ|フランス|中国|インド|シンガポール|韓国|台湾|オーストラリア|カナダ|イスラエル|OpenAI|ChatGPT|Google|Apple|Amazon|Microsoft|Epic|Oura|Rock Health|HLTH|Nvidia|NVIDIA|Lancet|NEJM|JAMA|Nature|CB Insights|WHO|Mayo|Kaiser|Zocdoc|OpenEvidence|Anthropic|Gemini/;
 
 /** Substack の画像変換URLから、元の画像ファイルのURLを取り出す（変換URLはブラウザによって表示されないため） */
 function origImage(u) {
