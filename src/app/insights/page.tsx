@@ -3,18 +3,10 @@ import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
 import { allArticles } from '@/lib/books';
 import { formatDate, insightsOrdered } from '@/lib/data';
+import { INSIGHT_GROUPS as GROUPS } from '@/lib/insights';
 import { LINKS } from '@/lib/site';
 
 export const metadata: Metadata = { title: '解説・特集' };
-
-/** 解説記事をテーマで分ける（本ごとではなく、医療4.0の柱に沿って） */
-const GROUPS: { title: string; lead: string; slugs: string[] }[] = [
-  { title: '医療4.0と0次予防', lead: '3つの変化と、2040年に向けた設計医療', slugs: ['iryo40-towa', 'three-changes-toward-design', 'what-is-zero-prevention', 'future-of-healthcare-2030-2045', 'iryo-2040-tenbou', 'iryo-to-soroban-summary', 'designing-medicine-2100'] },
-  { title: '2040年、医療と産業はこう変わる', lead: '医療機関・製薬・医療機器・卸・産業界', slugs: ['healthcare-industries-2040', 'medical-institutions-2040', 'pharma-to-health-design-company', 'medical-device-mdaas', 'pharmaceutical-wholesaler-redefined', 'industry-health-as-strategy', 'doctors-three-layers-ai-era'] },
-  { title: '健康国家戦略と制度', lead: '医療費・KPI・規制と民間の役割', slugs: ['health-nation-strategy-overview', 'kpi-shift-and-basic-law', 'iryo-2025-mondai', 'private-sector-led-reform'] },
-  { title: '医療DXとデジタルヘルス', lead: 'オンライン診療、AI、PHR、新規事業', slugs: ['digital-health-iryo-dx', 'online-shinryo-seido', 'program-iryo-kiki-saishin', 'healthcare-shinki-jigyo-susumekata', 'healthcare-business-rule-monetize', 'iryo-innovation-ryoukiki'] },
-  { title: '医療者の思考法とキャリア', lead: 'お金、キャリア、価値提供、生き方', slugs: ['ishi-os-update-kigyo', 'doctor-money-mindset', 'doctor-career-design', 'doctor-business-collaboration', 'medical-marketing-basics', 'medical-business-model-pricing', 'reach-over-differentiation', 'healthcare-professional-way-of-thinking'] },
-];
 
 export default function InsightsPage() {
   const all = allArticles();
@@ -22,7 +14,7 @@ export default function InsightsPage() {
   const listed = new Set(GROUPS.flatMap((g) => g.slugs));
   const sections = GROUPS.map((g) => ({ ...g, items: g.slugs.map((x) => bySlug.get(x)).filter((a): a is NonNullable<typeof a> => !!a) }));
   const extra = all.filter((a) => !listed.has(a.slug));
-  if (extra.length) sections.push({ title: 'そのほかの解説', lead: '', slugs: [], items: extra });
+  if (extra.length) sections.push({ title: 'そのほかの解説', lead: '', color: '#1f9ad9', slugs: [], items: extra });
 
   return (
     <PageShell current="/insights/" crumbs={[{ label: '解説・特集' }]}>

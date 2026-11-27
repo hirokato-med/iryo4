@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { A, Chapter, Footer, Header, Mark } from '@/components/Chrome';
 import { KatoAvatar, NewsItem } from '@/components/News';
-import { clip, data, formatDate, insight, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
+import { clip, data, formatDate, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
 import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_MOF } from '@/lib/site';
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
-import { books } from '@/lib/books';
+import { INSIGHT_GROUPS } from '@/lib/insights';
+import { allArticles, books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
 import { DxThumb } from '@/components/DxThumb';
 
@@ -43,13 +44,13 @@ const CATS = ['dx', 'device', 'digital', 'drug', 'service', 'policy', 'global', 
 export default function Home() {
   const c = data.db.counts;
   const dx = dxPosts().slice(0, 5); // 毎朝のメルマガから「医療DXの最前線」（新しい順。有料になった号も見出しは出す）
-  const list = latestNews([], 8);
+  const list = latestNews([], 6);
   const usedInShifts = new Set<string>();
-  const picks = weeklyPicks();
+  const picks = weeklyPicks().slice(0, 3);
   const week = data.weekly[0];
-  const ai = insight('ai-medical-devices-approved-japan');
-  const tele = insight('why-online-consultation-platforms-stopped');
-  const others = insightsOrdered().filter((i) => i.slug !== ai?.slug && i.slug !== tele?.slug).slice(0, 4);
+  const others = insightsOrdered().slice(0, 4);
+  const bySlug = new Map(allArticles().map((x) => [x.slug, x]));
+  const themes = INSIGHT_GROUPS.map((g, n) => ({ ...g, items: g.slugs.map((x) => bySlug.get(x)).filter((x): x is NonNullable<typeof x> => !!x).slice(0, n === 0 ? 4 : 3) }));
   const counts = { know: `${data.news.total.toLocaleString()}本`, understand: `${data.db.insights.length + 1}本`, search: `${c.companies.toLocaleString()}社`, learn: `${data.db.monthlyTotal ?? data.db.monthly.length}回` };
 
   return (
@@ -255,6 +256,37 @@ export default function Home() {
           </div>
         </section>
 
+        {/* 4冊で読む医療4.0 */}
+        <section className="libband">
+          <div className="wrap">
+            <div className="lb-head">
+              <div>
+                <p className="kicker">IRYO 4.0 LIBRARY — SINCE 2017</p>
+                <h2>4冊で読む、医療4.0</h2>
+                <p>
+                  2017年から提唱し、2027年に<b className="ten">10周年</b>を迎える「医療4.0」。2018年の『医療4.0』から2026年の『0次予防から始まる健康国家戦略』まで、主宰・加藤浩晃の著書で考え方の深まりをたどります。
+                </p>
+              </div>
+              <Link className="chap-more lb-more" href="/library/">
+                ライブラリへ
+              </Link>
+            </div>
+            <ol className="lb-books">
+              {books().map((b) => (
+                <li key={b.slug} style={{ ['--bc' as string]: b.color }}>
+                  <Link href={`/library/${b.slug}/`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`${base}/images/${b.cover}`} alt={`『${b.title}』`} />
+                    <span className="lb-y">{b.year}</span>
+                    <b>『{b.title}』</b>
+                    <small>{b.role}</small>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* 医療DXのいま（2026年11月26日の講演より） */}
         <section className="dxnow">
           <div className="wrap">
@@ -346,7 +378,7 @@ export default function Home() {
                   <p>{week.note}</p>
                   <span className="wsign">
                     <KatoAvatar size={28} />
-                    加藤浩晃（{week.total}本から選んだ{picks.length}本）
+                    加藤浩晃（{week.total}本から選んだトップ3）
                   </span>
                 </div>
                 <ol className="weekly-r">
@@ -368,56 +400,29 @@ export default function Home() {
         <section className="chapter c-understand" id="understand">
           <div className="wrap">
             <Chapter no="02" verb="理解する" title="解説・特集" lead="変化を体系的に理解する。技術には解決する課題を、制度には実現の条件を添えて。" more={{ href: '/insights/', label: '解説・特集の一覧' }} />
-            <div className="und-grid">
-              <Link className="essay" href="/iryo4/">
-                {imageSrc('featIryo4') ? (
-                  <Visual k="featIryo4" className="feat-img" />
-                ) : (
-                  <span className="cover cover-iryo4" aria-hidden>
-                    <span className="cv-logo">
-                      <Mark size={64} />
-                      <span>
-                        医療<em>4.0</em>
-                      </span>
-                    </span>
-                    <span className="cv-flow">
-                      <i className="f1">多角化</i>
-                      <i className="f2">個別化</i>
-                      <i className="f3">主体化</i>
-                      <b>→ 2040 0次予防</b>
-                    </span>
-                  </span>
-                )}
-                <span className="essay-k">基本概念・文 加藤浩晃</span>
-                <h3>医療4.0とは何か ── 2020〜2040年の医療を、3つの変化で読む</h3>
-                <p>医療との接点が日常へ広がり、一人ひとりに合う医療が届き、本人が主体的に関わる。その現在地と、実現に必要な条件を考えます。</p>
-                <span className="essay-go">読む →</span>
-              </Link>
-              {[
-                ai && { i: ai, num: '67', unit: '品目', cap: 'PMDAの一覧でAI活用とされた承認品目（2026年6月時点）', k: '特集・AI医療機器', g: 'ai', img: 'featAi' as ImageKey },
-                tele && { i: tele, num: '31', unit: '事業', cap: '2015〜2026年のオンライン診療の事業', k: '特集・オンライン診療', g: 'tele', img: 'featTele' as ImageKey },
-              ]
-                .filter((x): x is NonNullable<typeof x> => !!x)
-                .map(({ i, num, unit, cap, k, g, img }) => (
-                  <a key={i.slug} className={`stat-card sc-${g}`} href={LINKS.dbArticle(i.slug)}>
-                    {imageSrc(img) ? (
-                      <Visual k={img} className="feat-img" />
-                    ) : (
-                      <span className="cover cover-stat">
-                        <span className="cv-k">{k}</span>
-                        <span className="stat">
-                          <b>{num}</b>
-                          {unit}
-                        </span>
-                        <span className="stat-cap">{cap}</span>
-                      </span>
-                    )}
-                    <h3>{shortTitle(i.title)}</h3>
-                    <p className="clamp2">{i.summary}</p>
-                    <span className="by">HealthtechDB 編集部・{formatDate(i.date)}</span>
-                  </a>
-                ))}
+            <div className="theme-grid">
+              {themes.map((g, n) => (
+                <div key={g.title} className={`theme${n === 0 ? ' theme-main' : ''}`} style={{ '--tc': g.color } as React.CSSProperties}>
+                  <div className="theme-h">
+                    <span className="theme-no">{String(n + 1).padStart(2, '0')}</span>
+                    <h3>{g.title}</h3>
+                    <p>{g.lead}</p>
+                  </div>
+                  <ul>
+                    {g.items.map((x) => (
+                      <li key={x.slug}>
+                        <Link href={`/insights/${x.slug}/`}>
+                          <b>{x.title}</b>
+                          {n === 0 && <span className="clamp2">{x.lead}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="theme-by">文・加藤浩晃</span>
+                </div>
+              ))}
             </div>
+            <p className="ins-mini-h">業界・市場の解説<small>HealthtechDB 編集部</small></p>
             <ul className="ins-mini">
               {others.map((i) => (
                 <li key={i.slug}>
@@ -428,37 +433,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* 4冊で読む医療4.0 */}
-        <section className="libband">
-          <div className="wrap">
-            <div className="lb-head">
-              <div>
-                <p className="kicker">IRYO 4.0 LIBRARY — SINCE 2017</p>
-                <h2>4冊で読む、医療4.0</h2>
-                <p>
-                  2017年から提唱し、2027年に<b className="ten">10周年</b>を迎える「医療4.0」。2018年の『医療4.0』から2026年の『0次予防から始まる健康国家戦略』まで、主宰・加藤浩晃の著書で考え方の深まりをたどります。
-                </p>
-              </div>
-              <Link className="chap-more lb-more" href="/library/">
-                ライブラリへ
-              </Link>
-            </div>
-            <ol className="lb-books">
-              {books().map((b) => (
-                <li key={b.slug} style={{ ['--bc' as string]: b.color }}>
-                  <Link href={`/library/${b.slug}/`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`${base}/images/${b.cover}`} alt={`『${b.title}』`} />
-                    <span className="lb-y">{b.year}</span>
-                    <b>『{b.title}』</b>
-                    <small>{b.role}</small>
-                  </Link>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
