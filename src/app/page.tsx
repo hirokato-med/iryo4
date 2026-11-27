@@ -41,10 +41,9 @@ const CATS = ['dx', 'device', 'digital', 'drug', 'service', 'policy', 'global', 
 
 export default function Home() {
   const c = data.db.counts;
-  const top4 = latestNews([], 4); // ヒーローの「いま起きていること」
   const dx = dxPosts().slice(0, 5); // 毎朝のメルマガから「医療DXの最前線」（新しい順。有料になった号も見出しは出す）
-  const lead = featureNews().find((a) => !top4.some((t) => t.id === a.id)) ?? featureNews()[0];
-  const list = latestNews([lead.id, ...top4.map((a) => a.id)], 6); // 01 知る はヒーローと重ねない
+  const lead = featureNews()[0];
+  const list = latestNews([lead.id], 6);
   const usedInShifts = new Set<string>();
   const picks = weeklyPicks();
   const week = data.weekly[0];
@@ -153,25 +152,6 @@ export default function Home() {
             </div>
           </section>
         )}
-
-        {/* いま起きていること */}
-        <section className="now">
-          <div className="wrap">
-            <div className="now-h">
-              <span className="live-dot" />
-              <h2>いま、医療で起きていること</h2>
-              <small>毎日 12:00・18:00・22:00 配信</small>
-              <Link className="now-more" href="/news/">
-                ニュースをすべて見る →
-              </Link>
-            </div>
-            <ul className="nlist now-list">
-              {top4.map((a) => (
-                <NewsItem key={a.id} a={a} />
-              ))}
-            </ul>
-          </div>
-        </section>
 
         {/* 3つの変化で読む（医療DXの見取り図。2026年2月 財務総研の講演資料より） */}
         <section className="shifts">
