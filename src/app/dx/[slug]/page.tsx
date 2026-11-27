@@ -56,6 +56,9 @@ export default async function DxArticle({ params }: { params: Promise<{ slug: st
       </div>
       <article className="prose dx-art">
         <DxThumb p={p} className="dx-cover" eager />
+        {p.credit && (
+          <p className="dx-credit">{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</p>
+        )}
         {p.intro.length > 0 && (
           <div className="dx-lede">
             {p.intro.map((t) => (

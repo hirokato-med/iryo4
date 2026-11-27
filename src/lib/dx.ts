@@ -5,7 +5,7 @@ import { join } from 'node:path';
 export type DxBlock = { text?: string; h?: boolean; link?: string };
 export type DxPost = {
   slug: string; vol: number | null; date: string; dateJst: string; title: string; image: string | null; url: string;
-  region: '海外' | '国内'; paid?: boolean; intro: string[]; sources: { title: string; url: string }[]; body: DxBlock[]; view: DxBlock[]; summary: string[];
+  region: '海外' | '国内'; paid?: boolean; credit?: string; creditUrl?: string; intro: string[]; sources: { title: string; url: string }[]; body: DxBlock[]; view: DxBlock[]; summary: string[];
 };
 
 /** 海外の話かどうか（国名・海外の当局・企業・学術誌・調査会社の名前で判定） */
@@ -13,9 +13,14 @@ const ABROAD = /米国|アメリカ|米 ?CMS|米FDA|FDA|CMS|英国|イギリス|
 
 export function dxPosts(): DxPost[] {
   const p = join(process.cwd(), 'data', 'dx.json');
+  const op = join(process.cwd(), 'data', 'dx-images.json');
+  const over: Record<string, { image: string; credit?: string; source?: string }> = existsSync(op) ? JSON.parse(readFileSync(op, 'utf8')) : {};
   if (!existsSync(p)) return [];
   const fix = (u: string | null) => (u && u.includes('/https%3A') ? decodeURIComponent(u.slice(u.indexOf('/https%3A') + 1)) : u);
-  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => ({ ...x, image: fix(x.image), region: ABROAD.test(x.title) ? '海外' : x.region }));
+  return (JSON.parse(readFileSync(p, 'utf8')).posts as DxPost[]).filter((x) => x.paid || x.body.length || x.view.length).map((x) => {
+      const o = over[x.slug];
+      return { ...x, image: o?.image ?? fix(x.image), credit: o?.credit, creditUrl: o?.source, region: ABROAD.test(x.title) ? '海外' : x.region };
+    });
 }
 
 /** 一覧・カード用のひとこと（「今回の話で一番のポイントは」の一文を優先） */

@@ -1,0 +1,8 @@
+{
+  "_説明": "医療DXの最前線の記事ごとに画像を指定する（メルマガに画像がない号など）。キーは記事のslug。credit は画像の提供元として記事に表示する。",
+  "1117vol176appleopenevidenceai": {
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/tile/Apple-Health-AI-Usage-Study-hero-lp.jpg.og.jpg?202611191559",
+    "credit": "画像：Apple",
+    "source": "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/"
+  }
+}
