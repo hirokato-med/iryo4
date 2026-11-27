@@ -33,12 +33,15 @@ export function Mark({ size = 50 }: { size?: number }) {
 }
 
 /** ロゴ：マーク＋「医療4.0」（4.0 は赤） */
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, sub = false }: { light?: boolean; sub?: boolean }) {
   return (
     <Link href="/" className={`logo${light ? ' light' : ''}`} aria-label={`${SITE.name} トップへ`}>
       <Mark />
-      <span className="lname">
-        医療<em>4.0</em>
+      <span className="lwrap">
+        <span className="lname">
+          医療<em>4.0</em>
+        </span>
+        {sub && <span className="lsub">{SITE.tagline}</span>}
       </span>
     </Link>
   );
@@ -62,11 +65,7 @@ export function Header({ current }: { current?: string } = {}) {
   return (
     <header className="site-header">
       <div className="wrap bar">
-        <Logo />
-        <p className="ltag">
-          <b>{SITE.tagline}</b>
-          <span>医療DXとヘルスケアビジネスの専門メディア　主宰 {SITE.editor}</span>
-        </p>
+        <Logo sub />
         <nav className="gnav" aria-label="メインメニュー">
           {NAV.filter((n) => n.label !== '実践・対談' && n.label !== '医療4.0とは').map((n) => (
             <A key={n.href} href={n.href} className={current === n.href ? 'on' : undefined}>

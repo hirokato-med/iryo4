@@ -1009,3 +1009,8 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .ins-mini-h + .ins-mini { margin-top: 4px; }
 @media (max-width: 980px) { .theme-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .theme-main { grid-column: span 2; grid-row: auto; } }
 @media (max-width: 640px) { .theme-grid { grid-template-columns: minmax(0, 1fr); } .theme-main { grid-column: auto; } }
+
+/* ロゴの下にタグラインを小さく（ロゴの右が空かないように） */
+.lwrap { display: flex; flex-direction: column; gap: 5px; }
+.lsub { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; background: linear-gradient(90deg, #1f9ad9, #00a89c 45%, #2fa85a 75%, #f29100); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 700px) { .lsub { font-size: 9.5px; letter-spacing: 0.03em; } .lwrap { gap: 4px; } }
