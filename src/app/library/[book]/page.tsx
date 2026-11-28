@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/PageShell';
 import { book, books } from '@/lib/books';
+import { TalkSeries } from '@/components/TalkSeries';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -56,6 +57,14 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
               ))}
             </ul>
           </div>
+        )}
+
+        {b.slug === 'zero-prevention' && (
+          <>
+            <h2>出版記念対談（動画）</h2>
+            <p>加藤浩晃 × 鴨下一郎。本のテーマを、街づくり・医師の役割・医療費・高齢者の健康の4つの切り口で語りました（メディカルレビュー社）。</p>
+            <TalkSeries head={false} />
+          </>
         )}
 
         {b.definition?.zero && (

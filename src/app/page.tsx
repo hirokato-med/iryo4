@@ -6,6 +6,7 @@ import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { INSIGHT_GROUPS } from '@/lib/insights';
 import { TALKS } from '@/lib/talks';
+import { TalkSeries } from '@/components/TalkSeries';
 import { allArticles, books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
 import { DxThumb } from '@/components/DxThumb';
@@ -515,6 +516,7 @@ export default function Home() {
                 <p>医療機関・企業の導入と事業開発を、過程・課題・成果・失敗からの学びまで取材してお届けします。</p>
               </div>
             </div>
+            <TalkSeries />
           </div>
         </section>
 

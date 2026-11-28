@@ -1019,3 +1019,21 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .video.talk { position: relative; }
 .video.talk .vthumb { outline: 3px solid transparent; background: linear-gradient(90deg, #35b4f4, #00d6c9, #5ccc78, #f7ee00, #ffbe00, #ff1a1a) border-box; padding: 3px; }
 .video.talk .vk { color: #fff; background: linear-gradient(90deg, #1f9ad9, #00a89c 55%, #2fa85a); border-radius: 999px; padding: 1px 10px; width: fit-content; }
+
+/* 出版記念対談の動画まとめ */
+.tseries { margin-top: 30px; border-radius: 20px; padding: 20px 22px 22px; background: linear-gradient(120deg, #fff6e6, #fffdf6 50%, #eef8fe); border: 1px solid color-mix(in srgb, #f29100 30%, var(--line)); }
+.ts-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
+.ts-k { font-size: 11.5px; font-weight: 800; color: #fff; background: #f29100; border-radius: 999px; padding: 1px 10px; }
+.ts-head b { font-size: 18px; font-weight: 900; }
+.ts-who { font-size: 13px; color: var(--sub); font-weight: 700; }
+.ts-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ts-list a { display: flex; flex-direction: column; gap: 5px; }
+.ts-no { font-family: var(--num); font-size: 12px; font-weight: 700; color: #f29100; }
+.ts-list b { font-size: 13.5px; line-height: 1.55; font-weight: 800; }
+.ts-list a:hover b { color: var(--red); }
+.prose .tseries { margin-top: 12px; padding: 16px; }
+.prose .ts-list { padding: 0; }
+.prose .ts-list li { margin: 0; padding: 0; }
+.prose .ts-list li::before { display: none; }
+@media (max-width: 860px) { .ts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.prose .ts-list a, .prose .ts-list a b { text-decoration: none; color: var(--ink); } .prose .ts-list .ts-no { color: #f29100; text-decoration: none; } .prose .ts-list a:hover b { color: var(--red); }
