@@ -1052,3 +1052,12 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .notes-list b { font-size: 13.5px; line-height: 1.55; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .notes-list a:hover b { color: var(--red); }
 @media (max-width: 860px) { .notes-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .notes-more { margin-left: 0; } }
+
+/* 主宰者の欄：4冊の表紙 */
+.ed-books4 { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
+.ed-books4 a { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ed-books4 img { width: 100%; aspect-ratio: 0.7; object-fit: cover; border-radius: 3px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45); transition: transform 0.15s; }
+.ed-books4 a:hover img { transform: translateY(-3px); }
+.ed-books4 span { font-family: var(--num); font-size: 13px; font-weight: 700; }
+.ed-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 13px; font-weight: 800; }
+.ed-links a { color: #1f8fd0; }

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { A, Chapter, Footer, Header, Mark } from '@/components/Chrome';
 import { KatoAvatar, NewsItem } from '@/components/News';
 import { clip, data, formatDate, insightsOrdered, latestNews, newsByKeys, shortTitle, weeklyPicks } from '@/lib/data';
-import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, SHIFTS, SITE, SOURCE_MOF } from '@/lib/site';
+import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_200, PROFILE_TITLE, SHIFTS, SITE, SOURCE_MOF } from '@/lib/site';
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { INSIGHT_GROUPS } from '@/lib/insights';
 import { TALKS } from '@/lib/talks';
@@ -558,23 +558,25 @@ export default function Home() {
                 <div>
                   <span className="ed-role">主宰</span>
                   <b>加藤浩晃</b>
-                  <span className="ed-title">医師・起業家</span>
+                  <span className="ed-title">{PROFILE_TITLE}</span>
                 </div>
               </div>
               <p className="ed-text">{PROFILE_200}</p>
-              <div className="ed-books">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${base}/images/iryo40.jpg`} alt="『医療4.0』" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${base}/images/iryo40jissen.jpg`} alt="『医療4.0 実践編』" />
-                <span>
-                  『医療4.0』（2018年）
-                  <br />
-                  『医療4.0 実践編』（2022年）
-                  <br />
-                  <a href={LINKS.official}>オフィシャルサイト →</a>
-                </span>
-              </div>
+              <ul className="ed-books4">
+                {books().map((bk) => (
+                  <li key={bk.slug}>
+                    <Link href={`/library/${bk.slug}/`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`${base}/images/${bk.cover}`} alt={`『${bk.title}』`} />
+                      <span style={{ color: bk.color }}>{bk.year}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="ed-links">
+                <Link href="/library/">4冊をライブラリで読む →</Link>
+                <a href={LINKS.official}>オフィシャルサイト →</a>
+              </p>
             </div>
             <div className="rules">
               <p className="kicker">EDITORIAL STANDARDS</p>
