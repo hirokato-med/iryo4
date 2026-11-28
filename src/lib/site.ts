@@ -131,7 +131,7 @@ export const MENU = [
  */
 export const PROFILE_TITLE = '医師・医療戦略家';
 export const PROFILE_200 =
-  '医師、MBA。元厚生労働省医系技官。アイリス株式会社共同創業者・取締役副社長CSOとして、日本初のAI新医療機器「nodoca」の承認・保険適用を実現。厚労省MEDISO・経産省Healthcare Innovation Hubアドバイザー。ヘルスケアビジネス研究会主宰。共同創業したアイリス株式会社はStartup World Cup 2023世界大会優勝、日本医療研究開発大賞などを受賞。著書に『医療4.0』『医療と算盤』ほか。';
+  '医師、MBA。元厚生労働省医系技官。アイリス株式会社共同創業者・取締役副社長CSOとして、日本初のAI新医療機器「nodoca」の承認・保険適用を実現。厚労省MEDISO・経産省Healthcare Innovation Hubアドバイザー。ヘルスケアビジネス研究会主宰。共同創業したアイリス株式会社はStartup World Cup 2023世界大会優勝、日本医療研究開発大賞などを受賞。著書に『医療4.0』『医療4.0 実践編』『医療と算盤』『0次予防から始まる健康国家戦略』。';
 
 /**
  * 医療DXのいま（2026年秋）。
