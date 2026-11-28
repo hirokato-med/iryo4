@@ -20,7 +20,7 @@ export function TalkSeries({ head = true }: { head?: boolean }) {
             <a href={`https://www.youtube.com/watch?v=${v.videoId}`}>
               <span className="vthumb">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg`} alt="" loading="lazy" />
+                <img src={`https://i.ytimg.com/vi/${v.videoId}/${v.frame}.jpg`} alt="" loading="lazy" />
                 <span className="play" aria-hidden />
               </span>
               <span className="ts-no">{v.no}</span>
