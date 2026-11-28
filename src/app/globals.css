@@ -1037,3 +1037,18 @@ a.mx-row:hover .mx-cell { outline: 2px solid var(--pc); }
 .prose .ts-list li::before { display: none; }
 @media (max-width: 860px) { .ts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .prose .ts-list a, .prose .ts-list a b { text-decoration: none; color: var(--ink); } .prose .ts-list .ts-no { color: #f29100; text-decoration: none; } .prose .ts-list a:hover b { color: var(--red); }
+
+/* 加藤浩晃のnote（毎日の解説） */
+.notes { margin-top: 26px; border-radius: 20px; padding: 18px 20px 20px; background: var(--card); border: 1px solid var(--line); }
+.notes-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 14px; }
+.notes-k { font-family: var(--num); font-size: 12px; font-weight: 700; color: #fff; background: #41c9b4; border-radius: 6px; padding: 1px 9px; }
+.notes-h b { font-size: 17px; font-weight: 900; }
+.notes-h small { font-size: 12.5px; color: var(--sub); font-weight: 700; }
+.notes-more { margin-left: auto; font-size: 13px; font-weight: 800; color: #00a89c; }
+.notes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.notes-list a { display: flex; flex-direction: column; gap: 5px; }
+.notes-list img { width: 100%; aspect-ratio: 1280 / 670; object-fit: cover; border-radius: 12px; background: var(--paper); }
+.notes-list time { font-family: var(--num); font-size: 11.5px; color: var(--sub); font-weight: 600; }
+.notes-list b { font-size: 13.5px; line-height: 1.55; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.notes-list a:hover b { color: var(--red); }
+@media (max-width: 860px) { .notes-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .notes-more { margin-left: 0; } }

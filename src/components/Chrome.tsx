@@ -141,6 +141,7 @@ export function Footer() {
               <li><a href={LINKS.official}>講演・取材のご依頼</a></li>
               <li><Link href="/about/#contact">掲載・広告のご相談</Link></li>
               <li><a href={LINKS.newsletter}>メルマガ</a></li>
+              <li><a href="https://note.com/hiroakikato">加藤浩晃のnote</a></li>
             </ul>
           </div>
         </div>

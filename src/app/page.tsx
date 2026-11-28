@@ -6,6 +6,7 @@ import { CATEGORIES, DX_MAP, ERAS, IMPACTS, JOURNEY, LINKS, NOW_SHIFTS, PROFILE_
 import { IMAGES, imageSrc, type ImageKey } from '@/lib/images';
 import { INSIGHT_GROUPS } from '@/lib/insights';
 import { TALKS } from '@/lib/talks';
+import { NOTE_URL, notePosts } from '@/lib/note';
 import { TalkSeries } from '@/components/TalkSeries';
 import { allArticles, books } from '@/lib/books';
 import { dxPoint, dxPosts } from '@/lib/dx';
@@ -51,6 +52,7 @@ export default function Home() {
   const picks = weeklyPicks().slice(0, 3);
   const week = data.weekly[0];
   const others = insightsOrdered().slice(0, 4);
+  const notes = notePosts().slice(0, 4);
   const bySlug = new Map(allArticles().map((x) => [x.slug, x]));
   const themes = INSIGHT_GROUPS.map((g, n) => ({ ...g, items: g.slugs.map((x) => bySlug.get(x)).filter((x): x is NonNullable<typeof x> => !!x).slice(0, n === 0 ? 4 : 3) }));
   const counts = { know: `${data.news.total.toLocaleString()}本`, understand: `${data.db.insights.length + 1}本`, search: `${c.companies.toLocaleString()}社`, learn: `${data.db.monthlyTotal ?? data.db.monthly.length}回` };
@@ -424,6 +426,32 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            {notes.length > 0 && (
+              <div className="notes">
+                <div className="notes-h">
+                  <span className="notes-k">note</span>
+                  <b>加藤浩晃のnote</b>
+                  <small>医療とヘルスケアビジネスのしくみを、毎日ひとつ解説</small>
+                  <a className="notes-more" href={NOTE_URL}>
+                    noteをすべて見る →
+                  </a>
+                </div>
+                <ul className="notes-list">
+                  {notes.map((n) => (
+                    <li key={n.key}>
+                      <a href={n.url}>
+                        {n.image && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={n.image} alt="" loading="lazy" />
+                        )}
+                        <time>{n.date.replace(/-/g, '.')}</time>
+                        <b>{n.title}</b>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="ins-mini-h">業界・市場の解説<small>HealthtechDB 編集部</small></p>
             <ul className="ins-mini">
               {others.map((i) => (

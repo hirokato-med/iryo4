@@ -1,0 +1,53 @@
+{
+ "updatedAt": "2026-11-28T01:04:14.248Z",
+ "posts": [
+  {
+   "key": "n021b9dbe2d75",
+   "title": "全国医療情報プラットフォームとは──電子カルテ情報共有サービスと「3文書6情報」",
+   "url": "https://note.com/hiroakikato/n/n021b9dbe2d75",
+   "date": "2026-11-27",
+   "image": "https://assets.st-note.com/production/uploads/images/340814021/rectangle_large_type_2_430142cb993cbdf4a85095577093ae57.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "全国医療情報プラットフォームは、オンライン資格確認等システムを広げて、保健・医療・介護の情報を共有できるようにする国の仕組みです。 その中で、医療機関の間で電子カルテの情報を共有す"
+  },
+  {
+   "key": "nfa0921479a0d",
+   "title": "臨床研究法とは──治験との違いと「特定臨床研究」の範囲",
+   "url": "https://note.com/hiroakikato/n/nfa0921479a0d",
+   "date": "2026-11-26",
+   "image": "https://assets.st-note.com/production/uploads/images/340320814/rectangle_large_type_2_7f22f58a2148f87daa4d1ec80555e220.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "臨床研究法は、医薬品や医療機器などを人に使って、その有効性や安全性を明らかにする研究のうち、治験などを除いたものを対象とする法律です。 治験は、承認申請のための臨床試験で、医薬品医"
+  },
+  {
+   "key": "n32b591e95560",
+   "title": "医療機器のクラス分類とは──届出・認証・承認の違い",
+   "url": "https://note.com/hiroakikato/n/n32b591e95560",
+   "date": "2026-11-25",
+   "image": "https://assets.st-note.com/production/uploads/images/340086224/rectangle_large_type_2_6d67ee738962c29584372a39e1da30c9.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "医療機器のクラス分類は、体へのリスクの大きさによって、医療機器をクラスⅠからⅣに分けるしくみです。 クラスⅠは届出、クラスⅡ・Ⅲのうち認証基準の適用範囲に入るものは、登録認証機関に"
+  },
+  {
+   "key": "n7109f3951df2",
+   "title": "医薬品と医療機器で、保険の決まり方はどう違うのか──薬価収載と保険適用区分",
+   "url": "https://note.com/hiroakikato/n/n7109f3951df2",
+   "date": "2026-11-24",
+   "image": "https://assets.st-note.com/production/uploads/images/339105952/rectangle_large_type_2_b58249bf56abc454b739871a3353dc98.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "保険収載される医療用医薬品には、品目ごとに価格（薬価）が定められます。 医療機器は、保険適用区分に応じて材料価格や技術料で評価され、両方が関わる場合もあります。 新医薬品の収載まで"
+  },
+  {
+   "key": "n0a4c0678a08f",
+   "title": "0次予防とは何か──加藤浩晃の定義と、個人・環境・社会の設計",
+   "url": "https://note.com/hiroakikato/n/n0a4c0678a08f",
+   "date": "2026-11-23",
+   "image": "https://assets.st-note.com/production/uploads/images/338732277/rectangle_large_type_2_8e768d6fb46bfa942dcf5e2d1f5b2fea.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "自分は0次予防を、「個人・環境・社会の構造を設計することによって、疾病リスクが生まれにくい条件を作り出すこと」と定義しています。 1次予防が発症を防ぐ取組であるのに対し、この定義で"
+  },
+  {
+   "key": "n19adbd252ac8",
+   "title": "なぜ医療の新規事業では「誰の、何を、どう解決するか」が抜け落ちやすいのか──AI問診を例に",
+   "url": "https://note.com/hiroakikato/n/n19adbd252ac8",
+   "date": "2026-11-22",
+   "image": "https://assets.st-note.com/production/uploads/images/338722122/rectangle_large_type_2_9113e213e75e3517f6840c5f16428072.png?fit=bounds&quality=85&width=1280",
+   "excerpt": "医療の新規事業で「誰の、何を、どう解決するか」が抜け落ちやすいのは、技術やサービスの名前から考え始めてしまうからだと、自分は考えています。 名前から入ると、誰のどんな困りごとを解決"
+  }
+ ]
+}
