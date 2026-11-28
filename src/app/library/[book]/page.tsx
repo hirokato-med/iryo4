@@ -62,7 +62,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
         {b.slug === 'zero-prevention' && (
           <>
             <h2>出版記念対談（動画）</h2>
-            <p>加藤浩晃 × 鴨下一郎。本のテーマを、街づくり・医師の役割・医療費・高齢者の健康の4つの切り口で語りました（メディカルレビュー社）。</p>
+            <p>加藤浩晃 × 鴨下一郎（元環境大臣・元厚生労働副大臣）。本のテーマを、街づくり・医師の役割・医療費・高齢者の健康の4つの切り口で語りました（メディカルレビュー社）。</p>
             <TalkSeries head={false} />
           </>
         )}

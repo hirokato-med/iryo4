@@ -6,7 +6,7 @@ export const TALKS: { videoId: string; series: string; title: string; guest: str
 /** 本の出版記念対談（メディカルレビュー社のYouTube）。#1 は公開されていないので #2 から。サムネは対談の場面（frame：YouTube が動画の途中から作る画像）*/
 export const BOOK_TALKS = {
   title: '出版記念対談『0次予防から始まる健康国家戦略』',
-  who: '加藤浩晃 × 鴨下一郎',
+  who: '加藤浩晃 × 鴨下一郎（元環境大臣・元厚生労働副大臣）',
   channel: 'メディカルレビュー社',
   book: 'zero-prevention',
   videos: [

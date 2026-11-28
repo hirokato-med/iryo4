@@ -10,7 +10,7 @@ export function TalkSeries({ head = true }: { head?: boolean }) {
           <span className="ts-k">対談・全{s.videos.length}本</span>
           <b>{s.title}</b>
           <span className="ts-who">
-            {s.who}（{s.channel}）
+            {s.who}　{s.channel}
           </span>
         </div>
       )}
