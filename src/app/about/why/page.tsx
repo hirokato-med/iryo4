@@ -92,9 +92,6 @@ export default function WhyPage() {
           <a href={LINKS.official}>加藤浩晃 オフィシャルサイト</a>
         </div>
 
-        <p className="draft">
-          下書きです（本人確認前）。企画書、2026年2月の財務総合政策研究所での講演、11月の講演、QOL VIEW 2026年12月号のインタビューの言葉をもとに構成しています。
-        </p>
       </article>
     </PageShell>
   );
