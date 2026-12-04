@@ -52,24 +52,6 @@ export default function InsightsPage() {
         </section>
       ))}
 
-      <section className="ins-sec">
-        <div className="h2">
-          <h2>
-            業界・市場の解説<small>HealthtechDB 編集部</small>
-          </h2>
-        </div>
-        <ul className="ins-cards">
-          {insightsOrdered().map((i) => (
-            <li key={i.slug}>
-              <a href={LINKS.dbArticle(i.slug)}>
-                <b>{i.title}</b>
-                <span>{i.summary}</span>
-                <small>HealthtechDB 編集部・{formatDate(i.date)}</small>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageShell>
   );
 }

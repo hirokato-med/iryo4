@@ -15,12 +15,7 @@ export const LINKS = {
   official: 'https://hiroakikato.jp/',
   news: 'https://hirokato-med.github.io/healthbiz-news/',
   newsArticle: (id: string) => `https://hirokato-med.github.io/healthbiz-news/article/${id}`,
-  db: 'https://hirokato-med.github.io/healthtech-db/',
-  dbArticle: (slug: string) => `https://hirokato-med.github.io/healthtech-db/articles/${slug}/`,
-  dbSearch: 'https://hirokato-med.github.io/healthtech-db/search/',
-  dbPath: (p: string) => `https://hirokato-med.github.io/healthtech-db/${p}/`,
   newsletter: 'https://hiroakikato.substack.com/',
-  monthly: 'https://hirokato-med.github.io/healthtech-db/monthly/',
 };
 
 /** 主メニュー。企画書の「読者の目的に合わせる」構成（知る・理解する・調べる・学ぶ） */
@@ -28,8 +23,7 @@ export const NAV = [
   { href: '/dx/', label: '医療DXの最前線', step: '毎朝' },
   { href: '/news/', label: 'ニュース', step: '知る' },
   { href: '/insights/', label: '解説・特集', step: '理解する' },
-  { href: '/db/', label: '企業・サービスを探す', step: '調べる' },
-  { href: 'https://hirokato-med.github.io/healthtech-db/monthly/', label: '実践・対談', step: '学ぶ' },
+  { href: '/#learn', label: '実践・対談', step: '学ぶ' },
   { href: '/library/', label: 'ライブラリ', step: '4冊' },
   { href: '/iryo4/', label: '医療4.0とは', step: '' },
 ];

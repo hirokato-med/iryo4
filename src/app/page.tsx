@@ -18,8 +18,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const FLOW = [
   { no: '01', verb: '知る', name: 'ニュース', href: '#know', id: 'know', en: 'KNOW' },
   { no: '02', verb: '理解する', name: '解説・特集', href: '#understand', id: 'understand', en: 'UNDERSTAND' },
-  { no: '03', verb: '調べる', name: 'HealthtechDB', href: '#search', id: 'search', en: 'SEARCH' },
-  { no: '04', verb: '学ぶ', name: '実践・対談', href: '#learn', id: 'learn', en: 'LEARN' },
+  { no: '03', verb: '学ぶ', name: '実践・対談', href: '#learn', id: 'learn', en: 'LEARN' },
 ];
 
 /** 画像の枠：画像があれば画像、無ければ色の付いた仮の絵＋「ここに画像」 */
@@ -51,11 +50,10 @@ export default function Home() {
   const usedInShifts = new Set<string>();
   const picks = weeklyPicks().slice(0, 3);
   const week = data.weekly[0];
-  const others = insightsOrdered().slice(0, 4);
   const notes = notePosts().slice(0, 4);
   const bySlug = new Map(allArticles().map((x) => [x.slug, x]));
   const themes = INSIGHT_GROUPS.map((g, n) => ({ ...g, items: g.slugs.map((x) => bySlug.get(x)).filter((x): x is NonNullable<typeof x> => !!x).slice(0, n === 0 ? 4 : 3) }));
-  const counts = { know: `${data.news.total.toLocaleString()}本`, understand: `${data.db.insights.length + 1}本`, search: `${c.companies.toLocaleString()}社`, learn: `${data.db.monthlyTotal ?? data.db.monthly.length}回` };
+  const counts = { know: `${data.news.total.toLocaleString()}本`, understand: `${INSIGHT_GROUPS.reduce((n, g) => n + g.slugs.length, 0) + 1}本`, search: `${c.companies.toLocaleString()}社`, learn: `${data.db.monthlyTotal ?? data.db.monthly.length}回` };
 
   return (
     <>
@@ -452,67 +450,13 @@ export default function Home() {
                 </ul>
               </div>
             )}
-            <p className="ins-mini-h">業界・市場の解説<small>HealthtechDB 編集部</small></p>
-            <ul className="ins-mini">
-              {others.map((i) => (
-                <li key={i.slug}>
-                  <a href={LINKS.dbArticle(i.slug)}>
-                    {i.tags[0] && <span className="tag">{i.tags[0]}</span>}
-                    <b>{shortTitle(i.title)}</b>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
-        {/* 03 調べる */}
-        <section className="chapter c-search" id="search">
-          <div className="wrap">
-            <Chapter no="03" verb="調べる" title="HealthtechDB" lead="企業やサービスを調べる。ニュースで知った企業を、その場で事業・沿革・資金調達までたどれます。" more={{ href: LINKS.db, label: 'HealthtechDB を開く' }} />
-            <div className="db-panel db-grid">
-              <form className="db-search" action={LINKS.dbSearch} method="get" role="search">
-                <input name="q" type="search" placeholder="企業名・サービス名・キーワード" aria-label="HealthtechDBを検索" />
-                <button type="submit">検索</button>
-              </form>
-              <div className="db-nums">
-                {[
-                  [c.companies, '社', '国内企業'],
-                  [c.services, '件', 'サービス・事業'],
-                  [c.people, '名', '人物'],
-                  [c.overseas, '社', '海外企業'],
-                ].map(([n, u, t]) => (
-                  <div key={t as string}>
-                    <b>
-                      {(n as number).toLocaleString()}
-                      <small>{u as string}</small>
-                    </b>
-                    <span>{t as string}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="db-links">
-                {[
-                  ['companies', '企業'],
-                  ['services', 'サービス'],
-                  ['funding', '資金調達'],
-                  ['ma', 'M&A'],
-                  ['earnings', '決算'],
-                  ['global', '海外'],
-                ].map(([p, t]) => (
-                  <a key={p} href={LINKS.dbPath(p)}>
-                    {t}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 04 学ぶ */}
+        {/* 03 学ぶ */}
         <section className="chapter c-learn" id="learn">
           <div className="wrap">
-            <Chapter no="04" verb="学ぶ" title="実践・対談" lead="実現する方法を学ぶ。導入や事業開発の過程、課題、成果、失敗からの学びまで。" more={{ href: LINKS.monthly, label: '#月刊ヘルステック 一覧' }} />
+            <Chapter no="03" verb="学ぶ" title="実践・対談" lead="実現する方法を学ぶ。導入や事業開発の過程、課題、成果、失敗からの学びまで。" />
             <div className="learn-grid">
               {TALKS.slice(0, 1).map((t) => (
                 <a key={t.videoId} className="video talk" href={`https://www.youtube.com/watch?v=${t.videoId}`}>

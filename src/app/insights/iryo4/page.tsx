@@ -99,11 +99,10 @@ export default function Iryo4Page() {
           <div className="flow">
             <div><b>ニュースで知る</b><span>承認・発売・提携などの動きを、コメント付きで追う</span></div>
             <div><b>解説で理解する</b><span>制度や事業上の意味、実現の条件を整理する</span></div>
-            <div><b>DBで調べる</b><span>具体的な企業・サービスを比べる</span></div>
             <div><b>対談で学ぶ</b><span>開発・導入の経験、課題、失敗からの学び</span></div>
           </div>
           <p>
-            <Link href="/news/">ニュース</Link>・<Link href="/insights/">解説・特集</Link>・<Link href="/db/">企業・サービスを探す</Link>から、目的に合わせて読み進めてください。
+            <Link href="/news/">ニュース</Link>・<Link href="/insights/">解説・特集</Link>から、目的に合わせて読み進めてください。
           </p>
 
           <h2>参考資料</h2>

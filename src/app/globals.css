@@ -141,7 +141,7 @@ img { max-width: 100%; display: block; }
 .ph-note { position: absolute; right: 16px; bottom: 14px; z-index: 2; font-size: 12px; font-weight: 800; color: var(--sub); background: rgba(255, 255, 255, 0.85); border: 1.5px dashed var(--sub); border-radius: 8px; padding: 4px 10px; }
 
 /* 4つの入口（章の色のタイル） */
-.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .flow a { position: relative; display: flex; flex-direction: column; gap: 2px; height: 100%; min-height: 128px; background: var(--cc); color: #fff; border-radius: 20px; padding: 16px 18px; overflow: hidden; transition: transform 0.15s; }
 .flow a::before { content: ''; position: absolute; right: -26px; top: -26px; width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
 .flow a::after { content: '→'; position: absolute; right: 18px; bottom: 14px; font-weight: 900; opacity: 0.8; }
@@ -481,7 +481,7 @@ img { max-width: 100%; display: block; }
 .prose thead th, .prose tbody th { background: var(--paper); white-space: nowrap; }
 .prose .refs li { font-size: 12.5px; color: var(--sub); word-break: break-all; }
 .prose a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
-.prose .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; counter-reset: f; }
+.prose .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; counter-reset: f; }
 .prose .flow div { background: var(--paper); border-radius: 12px; padding: 12px 14px; counter-increment: f; }
 .prose .flow b { display: block; font-size: 15px; }
 .prose .flow b::before { content: counter(f) '. '; color: var(--red); font-family: var(--num); }

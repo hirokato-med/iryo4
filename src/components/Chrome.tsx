@@ -124,7 +124,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h3>知る・理解する・調べる・学ぶ</h3>
+            <h3>知る・理解する・学ぶ</h3>
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>

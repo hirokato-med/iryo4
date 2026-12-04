@@ -17,21 +17,8 @@ export function SearchClient({ news, insights }: { news: NewsArticle[]; insights
       </form>
       {k && (
         <p className="search-meta">
-          「{q}」の検索結果：ニュース {hitN.length}件・解説 {hitI.length}件　
-          <a href={`${LINKS.dbSearch}?q=${encodeURIComponent(q)}`}>HealthtechDB で企業・サービスを探す →</a>
+          「{q}」の検索結果：ニュース {hitN.length}件
         </p>
-      )}
-      {hitI.length > 0 && (
-        <ul className="ins-list">
-          {hitI.map((i) => (
-            <li key={i.slug}>
-              <a href={LINKS.dbArticle(i.slug)}>
-                <h3>{i.title}</h3>
-                <p className="clamp2">{i.summary}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
       )}
       <ul className="rows">
         {hitN.slice(0, 40).map((a) => (

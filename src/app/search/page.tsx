@@ -17,7 +17,7 @@ export default function SearchPage() {
             <div className="page-head">
               <h1>サイト内検索</h1>
             </div>
-            <SearchClient news={data.news.articles} insights={data.db.insights} />
+            <SearchClient news={data.news.articles} insights={[]} />
           </div>
           <Sidebar />
         </div>

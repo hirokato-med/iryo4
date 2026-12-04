@@ -79,20 +79,6 @@ export function Sidebar() {
         <a className="side-more" href={LINKS.official}>プロフィール・講演のご依頼</a>
       </section>
 
-      {/* HealthtechDB */}
-      <a className="bn bn-db" href={LINKS.db}>
-        <span className="bn-kicker">HealthtechDB｜医療4.0</span>
-        <span className="bn-title s">
-          <CatIcon id="db" size={24} />
-          企業・サービスを調べる
-        </span>
-        <span className="bn-nums num">
-          <span><b>{c.companies.toLocaleString()}</b>社</span>
-          <span><b>{c.services.toLocaleString()}</b>サービス</span>
-          <span><b>{c.people.toLocaleString()}</b>人物</span>
-        </span>
-      </a>
-
       {/* 月刊ヘルステック */}
       {m && (
         <a className="bn bn-video" href={m.url}>
